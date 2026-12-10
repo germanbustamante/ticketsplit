@@ -2,8 +2,8 @@
 
 TicketSplit (working name): split the restaurant bill at the table. The receipt is read on-device by
 our own Expo module, and friends claim their lines from their phones through a QR, without installing
-anything. Why this product: `docs/market-research/market-research.md`. Status and next steps:
-`docs/ROADMAP.md`.
+anything. Why this product, and why it stays a portfolio project (section 6):
+`docs/market-research/market-research.md`. Status and next steps: `docs/ROADMAP.md`.
 
 ## Layout
 
