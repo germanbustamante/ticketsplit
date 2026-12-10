@@ -128,3 +128,22 @@ export function toggleParticipant(assignments: Assignments, lineId: string, pers
 export function shareWithEveryone(assignments: Assignments, lineId: string, people: Person[]): Assignments {
   return { ...assignments, [lineId]: Object.fromEntries(people.map((p) => [p.id, 1])) };
 }
+
+/**
+ * Shares a line with the whole table, or, if the whole table already shares it, leaves it
+ * unassigned: one tap to say "this was for everyone" and one to take it back.
+ */
+export function toggleEveryone(assignments: Assignments, lineId: string, people: Person[]): Assignments {
+  if (people.length === 0) return assignments;
+  const current = assignments[lineId] ?? {};
+  const everyone = people.every((p) => (current[p.id] ?? 0) > 0);
+  if (!everyone) return shareWithEveryone(assignments, lineId, people);
+  const { [lineId]: _cleared, ...rest } = assignments;
+  return rest;
+}
+
+/** The people taking part in a line, in table order. */
+export function participantsOf(assignments: Assignments, lineId: string, people: Person[]): Person[] {
+  const current = assignments[lineId] ?? {};
+  return people.filter((p) => (current[p.id] ?? 0) > 0);
+}

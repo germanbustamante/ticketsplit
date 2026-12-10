@@ -7,7 +7,7 @@ type Scheme = 'light' | 'dark';
 type Source = {
   /** Read lazily: on Android `Color.android.dynamic.*` resolves for the scheme current at access. */
   ios: () => ColorValue;
-  android: () => ColorValue;
+  android: (scheme: Scheme) => ColorValue;
   /** The web (the guest page) has no platform colours: an explicit light/dark pair. */
   web: Record<Scheme, string>;
 };
@@ -86,7 +86,8 @@ const palette = {
   },
   positive: {
     ios: () => Color.ios.systemGreen,
-    android: () => Color.android.material.primary,
+    // Material has no "success" role: a fixed green that keeps 4.5:1 on its surfaces.
+    android: (scheme) => (scheme === 'dark' ? '#4ade80' : '#1b873f'),
     web: { light: '#248a3d', dark: '#30d158' },
   },
 } as const satisfies Record<string, Source>;
@@ -100,7 +101,7 @@ export function resolveColors(scheme: Scheme): Colors {
     const source: Source = palette[token];
     resolved[token] = Platform.select({
       ios: source.ios,
-      android: source.android,
+      android: () => source.android(scheme),
       default: () => source.web[scheme],
     })();
   }

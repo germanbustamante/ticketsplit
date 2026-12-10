@@ -2,6 +2,7 @@ import { randomUUID } from 'expo-crypto';
 import { router, Stack } from 'expo-router';
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/avatar';
 import { Button } from '@/components/button';
@@ -19,6 +20,8 @@ export function BillEditor() {
   const apply = useApplyToBill();
   const [newPerson, setNewPerson] = useState('');
   const newPersonInput = useRef<TextFieldRef>(null);
+  const insets = useSafeAreaInsets();
+  const canSplit = bill.people.length > 0 && bill.lines.length > 0;
   const total = bill.lines.reduce((sum, line) => sum + line.totalCents, 0);
 
   const submitPerson = () => {
@@ -144,6 +147,19 @@ export function BillEditor() {
           </Row>
         </Section>
       </ScrollView>
+      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
+        {canSplit ? null : (
+          <ThemedText variant="footnote" style={styles.center}>
+            {t.assign.needsPeopleAndLines}
+          </ThemedText>
+        )}
+        <Button
+          title={t.bill.next}
+          testID="to-assign"
+          disabled={!canSplit}
+          onPress={() => router.push({ pathname: '/bill/[id]/assign', params: { id: bill.id } })}
+        />
+      </View>
     </>
   );
 }
@@ -157,6 +173,15 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   flex: { flex: 1 },
+  center: { textAlign: 'center' },
+  footer: {
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.sm,
+    width: '100%',
+    maxWidth: maxContentWidth,
+    alignSelf: 'center',
+  },
   total: {
     flexDirection: 'row',
     justifyContent: 'space-between',
