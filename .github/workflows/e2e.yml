@@ -97,8 +97,14 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
+          # A freshly booted emulator on a shared runner is slow enough that the launcher hits an
+          # ANR, and its system dialog covers the app: hide those dialogs, and let it settle.
           script: |
+            adb shell settings put global hide_error_dialogs 1
+            adb shell settings put secure anr_show_background 0
             adb install -r android/app/build/outputs/apk/release/app-release.apk
+            adb shell input keyevent KEYCODE_HOME
+            sleep 30
             maestro test --exclude-tags server --format junit --output maestro-report.xml --test-output-dir maestro-output --debug-output maestro-debug .maestro
 
       - name: Keep the report and the screenshots
