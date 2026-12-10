@@ -1,11 +1,26 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import {
+  DarkTheme,
+  DefaultTheme,
+  Stack,
+  ThemeProvider,
+  type ErrorBoundaryProps,
+} from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { DataProvider } from '@/data/data-provider';
+import { analytics } from '@/features/analytics';
 import { BillEditorsProvider } from '@/features/bill-editor/context';
 import { t } from '@/i18n';
+import { AppError } from '@/screens/app-error';
 import { useColors } from '@/theme';
+
+/** A screen that throws while rendering ends here: reported (TSA-25), with a way back. */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  useEffect(() => analytics.captureError(error, 'render'), [error]);
+  return <AppError onRetry={() => void retry()} />;
+}
 
 export default function RootLayout() {
   const scheme = useColorScheme();
