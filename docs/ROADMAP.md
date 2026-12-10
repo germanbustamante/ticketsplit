@@ -13,7 +13,7 @@ priority. Mint the number here, then open the issue: `TSA-N` in this repository,
 | `P2` | Medium: planned for the next phase |
 | `P3` | Low: nice to have, when time allows |
 
-**Next available ticket: TSA-30 · TSB-8**
+**Next available ticket: TSA-30 · TSB-9**
 
 The go-to-store metric (market research, section 5): in two weeks of TestFlight / Play internal
 testing, 10+ real meals, at least 60 % of the guests who scan the QR finish their part, and 3+
@@ -25,6 +25,6 @@ project.
 | `TSA-1` | Validation and setup | ✅ 2026-12-10 | [detail](roadmap/TSA-1-validation-and-setup.md) |
 | `TSA-7` | The split on one phone (MVP) | ✅ 2026-12-10 | [detail](roadmap/TSA-7-the-split-on-one-phone.md) |
 | `TSA-14` | Scan the receipt | ✅ 2026-12-10 in the app; `TSA-18` waits for real receipts | [detail](roadmap/TSA-14-scan-the-receipt.md) |
-| `TSA-19` | Split at the table by QR (app side) | in progress: `TSA-20` ✅ | [detail](roadmap/TSA-19-split-at-the-table.md) |
+| `TSA-19` | Split at the table by QR (app side) | in progress: `TSA-20` ✅, `TSA-21` ✅ | [detail](roadmap/TSA-19-split-at-the-table.md) |
 | `TSA-23` | Quality, release and visibility | open | [detail](roadmap/TSA-23-quality-and-release.md) |
 | `TSB-1` | Shared table sessions (backend) | ✅ 2026-12-10 | [detail](https://github.com/germanbustamante/ticketsplit-server/blob/main/docs/roadmap/TSB-1-shared-table-sessions.md) |

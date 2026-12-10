@@ -44,6 +44,7 @@ export const endpoints: Endpoints | null = resolveEndpoints({
   // Read one by one: Expo inlines EXPO_PUBLIC_* only where they are written out in full.
   apiUrl: process.env.EXPO_PUBLIC_API_URL,
   webUrl: process.env.EXPO_PUBLIC_WEB_URL,
-  devHostUri: Constants.expoConfig?.hostUri,
+  // On the web the page is served by Metro itself: its own host is Metro's.
+  devHostUri: Constants.expoConfig?.hostUri ?? globalThis.location?.host,
   dev: __DEV__,
 });
