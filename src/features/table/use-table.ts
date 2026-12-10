@@ -2,6 +2,7 @@ import type { Bill } from '@ticketsplit/split-core';
 import { useEffect, useState } from 'react';
 
 import { toTableRequest, type TableRequestProblem } from '@/domain/table-request';
+import { analytics } from '@/features/analytics';
 import { t } from '@/i18n';
 
 import { guestLink } from './endpoints';
@@ -89,6 +90,10 @@ export function useTable(bill: Bill) {
       const table = { code, hostToken, expiresAt };
       await store.set(billId, table);
       setState(shown(table));
+      analytics.track('session_created', {
+        lines: request.request.lines.length,
+        people: request.request.people.length,
+      });
     } catch (error) {
       setProblem(kindOf(error));
       setState({ status: 'closed' });

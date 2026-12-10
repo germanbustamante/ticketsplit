@@ -8,6 +8,11 @@ export const en: Strings = {
     done: 'Done',
     save: 'Save',
   },
+  appError: {
+    title: 'Something went wrong',
+    body: 'The app ran into an error. Your bills are still saved on this phone.',
+    retry: 'Try again',
+  },
   home: {
     newBill: 'New bill',
     scan: 'Scan the receipt',

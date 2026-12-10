@@ -45,6 +45,12 @@ request and a release over there, then `npm install <new tarball URL>` here; nev
   through `useTableServices()`, so tests swap in fakes with `TableServicesProvider`.
   Where the server lives: `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_WEB_URL` (see `.env.example`); a
   development build without them uses Metro's host on ports 3000 (API) and 8081 (web).
+- `src/features/analytics/`: crash reports and the go-to-store metric's events, on PostHog
+  (`TSA-25`, `TSA-27`). Code calls `analytics.track(event, properties)` with a typed event from
+  `AnalyticsEvents`, or `analytics.captureError(error, source)`; never PostHog directly. A build
+  without `EXPO_PUBLIC_POSTHOG_KEY` sends nothing. Properties are counts and kinds: never a name,
+  an amount, a bill title or a table code (`docs/privacy.md` lists what leaves the phone; change
+  it with the code). The root layout's `ErrorBoundary` reports a screen that fails to render.
 - `src/domain/__fixtures__/receipts/`: the receipts the parser is measured on (real OCR output
   and what the paper says; its README says how to add one). A parser change must keep them all
   read right; a receipt it can't read yet carries `knownIssue`.

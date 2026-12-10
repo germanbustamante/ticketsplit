@@ -7,6 +7,11 @@ export const es = {
     done: 'Hecho',
     save: 'Guardar',
   },
+  appError: {
+    title: 'Algo ha fallado',
+    body: 'La app se ha encontrado con un error. Tus cuentas siguen guardadas en el móvil.',
+    retry: 'Volver a intentarlo',
+  },
   home: {
     newBill: 'Nueva cuenta',
     scan: 'Escanear el ticket',

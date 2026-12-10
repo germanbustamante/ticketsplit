@@ -4,6 +4,7 @@ import type { Bill } from '@ticketsplit/split-core';
 import { Alert, type AlertButton } from 'react-native';
 
 import { emptyBill } from '@/domain/bill-editing';
+import { analytics } from '@/features/analytics';
 import { memoryOpenTableStore, type OpenTableStore } from '@/features/table/open-table-store';
 import { TableServicesProvider, type TableServices } from '@/features/table/services';
 import { TableApiError, type TableApi } from '@/features/table/table-api';
@@ -103,6 +104,19 @@ describe('TableScreen', () => {
     expect(screen.getByTestId('table-link')).toHaveTextContent(`http://web/t/${code}`);
     expect(screen.getByTestId('table-expiry')).toHaveTextContent(/\d{1,2}[:.]\d{2}/);
     expect(await store.get('b1')).toEqual(created);
+  });
+
+  it('counts the opened table, with no names, amounts, title or code', async () => {
+    const track = jest.spyOn(analytics, 'track');
+    await renderTable();
+
+    await fireEvent.press(screen.getByTestId('open-table'));
+
+    expect(track).toHaveBeenCalledWith('session_created', {
+      lines: bill.lines.length,
+      people: bill.people.length,
+    });
+    track.mockRestore();
   });
 
   it('shows the table that is already open when the host comes back', async () => {
