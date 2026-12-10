@@ -34,6 +34,7 @@ export default function RootLayout() {
             <Stack.Screen name="bill/[id]/index" options={{ title: '', headerLargeTitle: false }} />
             <Stack.Screen name="bill/[id]/assign" options={{ headerLargeTitle: false }} />
             <Stack.Screen name="bill/[id]/summary" options={{ headerLargeTitle: false }} />
+            <Stack.Screen name="bill/[id]/table" options={{ headerLargeTitle: false }} />
             <Stack.Screen
               name="bill/[id]/line"
               options={{

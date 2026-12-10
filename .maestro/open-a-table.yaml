@@ -1,0 +1,49 @@
+# Open a bill to the table: its QR and link appear, and the host closes it again. Needs the server
+# (ticketsplit-server) reachable from the device: in development, `adb reverse tcp:3000 tcp:3000`
+# on Android, or EXPO_PUBLIC_API_URL. Starts on the home screen.
+appId: com.germandebustamante.ticketsplit
+tags: [table, server]
+---
+- tapOn:
+    id: new-bill
+- tapOn:
+    id: add-line
+- inputText: Cerveza
+- tapOn:
+    id: line-amount
+- inputText: "7,50"
+- tapOn:
+    id: save-line
+- tapOn:
+    id: to-table
+- tapOn:
+    id: open-table
+- extendedWaitUntil:
+    visible:
+      id: table-qr
+    timeout: 10000
+- assertVisible: ".*/t/[A-Za-z0-9_-]{22}"
+- takeScreenshot: table-open
+- tapOn:
+    id: close-table
+# The confirmation's destructive button. Android shows only the dialog's window, so the exact text
+# is enough. iOS keeps the screen under the alert, with its own "Cerrar la mesa", and labels the
+# whole alert with its title, so neither the text nor an index picks it: it is the exact text above
+# "Enviar el enlace" (the screen's button is below it).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "(?i)^(cerrar la mesa|close the table)$"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "(?i)^(cerrar la mesa|close the table)$"
+          above:
+            id: send-link
+- extendedWaitUntil:
+    visible:
+      id: open-table
+    timeout: 10000
