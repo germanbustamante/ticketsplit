@@ -31,6 +31,7 @@ export default function RootLayout() {
           >
             <Stack.Screen name="index" options={{ title: t.appName }} />
             <Stack.Screen name="bill/[id]/index" options={{ title: '', headerLargeTitle: false }} />
+            <Stack.Screen name="bill/[id]/assign" options={{ headerLargeTitle: false }} />
             <Stack.Screen
               name="bill/[id]/line"
               options={{

@@ -56,6 +56,8 @@ type RowProps = {
   | 'onLongPress'
   | 'accessibilityLabel'
   | 'accessibilityHint'
+  | 'accessibilityRole'
+  | 'accessibilityState'
   | 'accessibilityActions'
   | 'onAccessibilityAction'
   | 'testID'
@@ -81,10 +83,10 @@ export function Row({
   return (
     <Pressable
       accessibilityRole="button"
+      {...rest}
       onPress={onPress}
       onLongPress={onLongPress}
       style={({ pressed }) => [base, pressed && { backgroundColor: colors.fill }]}
-      {...rest}
     >
       {children}
     </Pressable>

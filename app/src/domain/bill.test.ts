@@ -1,4 +1,12 @@
-import { assignLineTo, computeSplit, shareWithEveryone, toggleParticipant, type Bill } from './bill';
+import {
+  assignLineTo,
+  computeSplit,
+  participantsOf,
+  shareWithEveryone,
+  toggleEveryone,
+  toggleParticipant,
+  type Bill,
+} from './bill';
 
 const people = [
   { id: 'ana', name: 'Ana' },
@@ -71,5 +79,36 @@ describe('computeSplit', () => {
     const a = toggleParticipant(toggleParticipant({}, 'vino', 'ana'), 'vino', 'ana');
 
     expect(a.vino).toEqual({});
+  });
+});
+
+describe('toggleEveryone', () => {
+  const people = [
+    { id: 'a', name: 'Ana' },
+    { id: 'b', name: 'Bea' },
+  ];
+
+  it('shares a line with the whole table, replacing a single owner', () => {
+    expect(toggleEveryone({ l1: { a: 1 } }, 'l1', people)).toEqual({ l1: { a: 1, b: 1 } });
+  });
+
+  it('leaves the line unassigned when the whole table already shared it', () => {
+    expect(toggleEveryone({ l1: { a: 1, b: 1 }, l2: { a: 1 } }, 'l1', people)).toEqual({ l2: { a: 1 } });
+  });
+
+  it('changes nothing when nobody is at the table yet', () => {
+    expect(toggleEveryone({}, 'l1', [])).toEqual({});
+  });
+});
+
+describe('participantsOf', () => {
+  it('lists who takes part, in table order', () => {
+    const people = [
+      { id: 'a', name: 'Ana' },
+      { id: 'b', name: 'Bea' },
+      { id: 'c', name: 'Carlos' },
+    ];
+    expect(participantsOf({ l1: { c: 1, a: 2, b: 0 } }, 'l1', people).map((p) => p.id)).toEqual(['a', 'c']);
+    expect(participantsOf({}, 'l1', people)).toEqual([]);
   });
 });
