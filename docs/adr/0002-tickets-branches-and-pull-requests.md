@@ -29,7 +29,7 @@ one-person team, so it reads the same way. Unlike Fuelvo, the app and the backen
   `Closes #N`. Merged by **rebase** once `App lint, types and tests` is green; the branch is deleted on
   merge. Rulesets in `.github/rulesets/` enforce it.
 - **Before the stores:** the `development` → `release/X.Y.Z` → `main` release flow from fuelvo-app
-  is added in its own ticket when the app is about to be published (`TSA-26`).
+  is added in its own ticket when the app is about to be published (`TSA-26`): ADR 0008.
 
 ## Consequences
 
