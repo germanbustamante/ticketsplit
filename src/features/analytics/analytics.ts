@@ -46,6 +46,43 @@ export function createAnalytics(client: AnalyticsClient): Analytics {
   };
 }
 
+/** Calls made before the client has loaded wait in order; past this many, the oldest are dropped. */
+export const DEFERRED_QUEUE_LIMIT = 100;
+
+/**
+ * A client that loads on demand. PostHog's SDK is about 600 KB of JavaScript before compression,
+ * and the guest page should not wait for it: it arrives in its own chunk, after the page. Calls
+ * made meanwhile are replayed in order once it is there; if it never loads, they are dropped.
+ */
+export function deferredClient(load: () => Promise<AnalyticsClient>): AnalyticsClient {
+  let client: AnalyticsClient | null = null;
+  let waiting: ((client: AnalyticsClient) => void)[] | null = [];
+
+  load().then(
+    (loaded) => {
+      client = loaded;
+      const calls = waiting ?? [];
+      waiting = null;
+      for (const call of calls) call(loaded);
+    },
+    () => {
+      waiting = null;
+    },
+  );
+
+  const run = (call: (client: AnalyticsClient) => void) => {
+    if (client) return call(client);
+    if (!waiting) return;
+    if (waiting.length >= DEFERRED_QUEUE_LIMIT) waiting.shift();
+    waiting.push(call);
+  };
+
+  return {
+    capture: (event, properties) => run((c) => c.capture(event, properties)),
+    captureException: (error, properties) => run((c) => c.captureException(error, properties)),
+  };
+}
+
 export interface AnalyticsConfig {
   apiKey: string;
   host: string;

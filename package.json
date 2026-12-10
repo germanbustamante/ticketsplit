@@ -6,8 +6,8 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/ui": "~58.1.1",
-    "@ticketsplit/contract": "https://github.com/germanbustamante/ticketsplit-server/releases/download/contract-v1.2.0/ticketsplit-contract-1.2.0.tgz",
-    "@ticketsplit/split-core": "https://github.com/germanbustamante/ticketsplit-server/releases/download/split-core-v1.0.0/ticketsplit-split-core-1.0.0.tgz",
+    "@ticketsplit/contract": "https://github.com/germanbustamante/ticketsplit-server/releases/download/contract-v2.0.0/ticketsplit-contract-2.0.0.tgz",
+    "@ticketsplit/split-core": "https://github.com/germanbustamante/ticketsplit-server/releases/download/split-core-v2.0.0/ticketsplit-split-core-2.0.0.tgz",
     "drizzle-orm": "^0.45.4",
     "expo": "~58.1.2",
     "expo-clipboard": "~58.0.4",
@@ -71,8 +71,5 @@
     "test:ci": "jest --ci",
     "db:generate": "drizzle-kit generate",
     "receipts:report": "RECEIPT_REPORT=1 jest src/domain/receipt-fixtures"
-  },
-  "jest": {
-    "preset": "jest-expo"
   }
 }
