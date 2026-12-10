@@ -79,7 +79,15 @@ export function Row({
     separator && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
     style,
   ];
-  if (!onPress && !onLongPress) return <View style={base}>{children}</View>;
+  if (!onPress && !onLongPress) {
+    // A row that only shows something still carries its test id and accessibility props.
+    const { disabled: _disabled, ...viewProps } = rest;
+    return (
+      <View {...viewProps} style={base}>
+        {children}
+      </View>
+    );
+  }
   return (
     <Pressable
       accessibilityRole="button"
