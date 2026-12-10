@@ -38,6 +38,13 @@ request and a release over there, then `npm install <new tarball URL>` here; nev
   reads it (`useReceiptReading`) and the user checks it against the printed TOTAL before it
   becomes a bill. The review's rules (draft lines, totals, title guess) are pure, in
   `src/domain/receipt-review.ts`.
+- `src/features/table/`: the table session (`TSA-19`, server in `ticketsplit-server`). The bill
+  becomes a `CreateSessionRequest` in `src/domain/table-request.ts` (validated with the server's own
+  contract, `@ticketsplit/contract`); `createTableApi` talks REST with a timeout and typed errors;
+  the host token is kept per bill in SecureStore (this device only). Screens get all of it
+  through `useTableServices()`, so tests swap in fakes with `TableServicesProvider`.
+  Where the server lives: `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_WEB_URL` (see `.env.example`); a
+  development build without them uses Metro's host on ports 3000 (API) and 8081 (web).
 - `src/domain/__fixtures__/receipts/`: the receipts the parser is measured on (real OCR output
   and what the paper says; its README says how to add one). A parser change must keep them all
   read right; a receipt it can't read yet carries `knownIssue`.
@@ -62,6 +69,7 @@ npm run lint && npm run typecheck && npm test   # what CI runs; all three before
 npm run ios | npm run android | npm run web
 npx expo-doctor
 maestro test .maestro   # E2E flows; app open on the home screen of a simulator or emulator
+maestro test --exclude-tags server .maestro   # the same, without a local server
 (cd android && ./gradlew :receipt-ocr:testDebugUnitTest)   # Kotlin tests of the module
 (cd modules/receipt-ocr && swift test)                    # Swift tests of the module (Vision)
 npm run receipts:report   # the parser's accuracy over src/domain/__fixtures__/receipts
@@ -83,6 +91,12 @@ change native config through `app.json` or a config plugin, then rebuild.
 - **Android**: Gradle needs a JDK the Android Gradle Plugin supports; use Android Studio's:
   `export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`, then
   `npx expo run:android`. The emulator reaches Metro with `adb reverse tcp:8081 tcp:8081`.
+- **The table flows** (`tags: [server]`, such as `open-a-table.yaml`) need `ticketsplit-server`
+  running (its README: `npm run build:packages`, then `npm run db:up` and `npm run start:dev` in
+  `server/`). The emulator reaches it with `adb reverse tcp:3000 tcp:3000`; the iOS simulator
+  shares the Mac's network. The app finds the server on Metro's host, so open the development
+  build on `http://localhost:8081`, not the Mac's LAN address: a new Wi-Fi changes that address and
+  the table then times out.
 - After the first native build, JS-only work needs just `npx expo start --dev-client`; rebuild only
   when a native dependency or `app.json` changes.
 - The dev launcher asks on Android for "nearby devices" (to find Metro on the LAN): not needed with

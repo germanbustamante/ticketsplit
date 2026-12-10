@@ -154,6 +154,13 @@ export function BillEditor() {
           </ThemedText>
         )}
         <Button
+          title={t.bill.shareWithTable}
+          variant="secondary"
+          testID="to-table"
+          disabled={bill.lines.length === 0}
+          onPress={() => router.push({ pathname: '/bill/[id]/table', params: { id: bill.id } })}
+        />
+        <Button
           title={t.bill.next}
           testID="to-assign"
           disabled={!canSplit}

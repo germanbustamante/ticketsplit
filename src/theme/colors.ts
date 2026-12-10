@@ -132,3 +132,9 @@ export const avatarPalette = [
   '#a16207',
   '#be185d',
 ] as const;
+
+/**
+ * Deliberately fixed: camera apps read a QR code as dark modules on a light ground, so it stays
+ * black on white in dark mode too.
+ */
+export const qrColors = { modules: '#000000', ground: '#ffffff' } as const;

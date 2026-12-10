@@ -48,6 +48,12 @@
           "photosPermission": false,
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
       ]
     ],
     "experiments": {
