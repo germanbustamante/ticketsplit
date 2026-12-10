@@ -1,0 +1,32 @@
+# The whole flow on one phone: create a bill, mark who had what, add a 10 % tip, read who owes what.
+# Ana had the beer (7,50); the montadito (6,40) is shared by the whole table.
+# Ana 7,50 + 3,20 = 10,70 + 1,07 tip = 11,77 · Luis 3,20 + 0,32 tip = 3,52 · total 15,29
+appId: com.germandebustamante.ticketsplit
+tags: [bill, split]
+---
+- runFlow: create-bill.yaml
+- tapOn:
+    id: bill-0
+- tapOn:
+    id: to-assign
+- tapOn:
+    id: assign-line-0
+- tapOn:
+    id: pick-everyone
+- tapOn:
+    id: assign-line-1
+- assertVisible:
+    id: unassigned
+    text: "(Todo asignado|Everything assigned)"
+- tapOn:
+    id: to-summary
+- tapOn: "10 %"
+- assertVisible:
+    id: owes-0-total
+    text: ".*11[,.]77.*"
+- assertVisible:
+    id: owes-1-total
+    text: ".*3[,.]52.*"
+- assertVisible:
+    id: grand-total
+    text: ".*15[,.]29.*"
