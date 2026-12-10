@@ -18,6 +18,10 @@ anything. Why this product: `docs/market-research/market-research.md`. Status an
     Android's dynamic colours are re-read when light/dark changes), text from `ThemedText variant=`;
     no hex, font size or spacing literal outside `src/theme/`. Before building a control, check
     whether `@expo/ui` has it (sheets, pickers, switches, grouped forms); native beats custom.
+  - `src/data/`: SQLite (expo-sqlite + Drizzle). `schema.ts` → `npm run db:generate` writes a new
+    migration in `src/data/migrations/`; never edit one that has shipped. Screens reach data through
+    `BillRepository` (`useBillRepository()`), never Drizzle directly. Repository tests run the real
+    migrations on sql.js (`createTestDatabase()`).
   - `modules/` *(TSA-15)*: the `receipt-ocr` Expo module (Kotlin + ML Kit, Swift + Vision).
 - `server/` *(TSB-2)*: NestJS backend, only for shared table sessions (ADR 0001).
 - `docs/adr/`: decisions. `docs/roadmap/`: one file per Epic.
