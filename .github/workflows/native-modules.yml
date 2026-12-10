@@ -1,7 +1,7 @@
 name: Native modules
 
 # The Kotlin and Swift code of app/modules: runs only when it changes, since generating the
-# native project and configuring Gradle takes minutes the JS checks don't need.
+# native project and booting the native toolchains takes minutes the JS checks don't need.
 on:
   push:
     branches: [main]
@@ -37,3 +37,13 @@ jobs:
       - run: npx expo prebuild --platform android --no-install
       - run: ./gradlew :receipt-ocr:testDebugUnitTest --console=plain
         working-directory: app/android
+
+  ios:
+    name: iOS module unit tests
+    # Vision and ImageIO run the same on macOS, so the Swift core is tested as a Swift package
+    # against the fixture photos, without generating the Xcode project or installing pods.
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: swift test
+        working-directory: app/modules/receipt-ocr
