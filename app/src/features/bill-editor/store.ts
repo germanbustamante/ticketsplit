@@ -1,6 +1,6 @@
 import { createStore, type StoreApi } from 'zustand/vanilla';
 
-import type { Bill } from '@/domain/bill';
+import type { Bill } from '@ticketsplit/split-core';
 
 export interface BillEditorState {
   bill: Bill;

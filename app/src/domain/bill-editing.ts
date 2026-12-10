@@ -1,5 +1,4 @@
-import type { Assignments, Bill, BillLine, Person, Tip } from './bill';
-import type { Cents } from './money';
+import type { Assignments, Bill, BillLine, Person, Tip, Cents } from '@ticketsplit/split-core';
 
 /**
  * Every change a user can make to a bill, as pure functions: the screens and the store only call

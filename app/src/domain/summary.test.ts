@@ -1,4 +1,4 @@
-import { computeSplit, type Bill } from './bill';
+import { computeSplit, type Bill } from '@ticketsplit/split-core';
 import { summaryText } from './summary';
 
 const labels = { tip: 'propina', unassigned: 'Sin asignar', footer: 'Hecho con TicketSplit' };

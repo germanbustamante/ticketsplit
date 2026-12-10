@@ -1,4 +1,4 @@
-import { formatCents, type Cents } from '@/domain/money';
+import { formatCents, type Cents } from '@ticketsplit/split-core';
 
 import { locale } from './index';
 

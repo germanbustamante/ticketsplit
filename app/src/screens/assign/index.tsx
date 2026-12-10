@@ -9,7 +9,12 @@ import { Avatar } from '@/components/avatar';
 import { Button } from '@/components/button';
 import { Row, Section } from '@/components/grouped-list';
 import { ThemedText } from '@/components/themed-text';
-import { computeSplit, participantsOf, toggleEveryone, toggleParticipant } from '@/domain/bill';
+import {
+  computeSplit,
+  participantsOf,
+  toggleEveryone,
+  toggleParticipant,
+} from '@ticketsplit/split-core';
 import { updateAssignments } from '@/domain/bill-editing';
 import { useApplyToBill, useBill } from '@/features/bill-editor/context';
 import { t } from '@/i18n';

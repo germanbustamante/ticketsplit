@@ -7,12 +7,21 @@ anything. Why this product: `docs/market-research/market-research.md`. Status an
 
 ## Layout
 
+One repository, npm workspaces (ADR 0003): `npm install` at the root installs everything (one
+`package-lock.json`, hoisted `node_modules`). Add an app dependency from `app/` with
+`npx expo install <pkg>`; run a workspace's script with `npm run <script> -w @ticketsplit/<name>`.
+
+- `packages/split-core/` (`@ticketsplit/split-core`): money in integer cents (`allocate` is
+  cent-exact, `parseAmount`, `formatCents`), the bill and `computeSplit`, shared by the app and the
+  server so both reach the same cent. Pure TS, no dependencies; Jest tests next to each file. The app
+  (Metro, Jest, `tsc`) uses its source directly; Node uses its compiled `dist/` (`npm run build -w
+  @ticketsplit/split-core`).
 - `app/`: Expo SDK 58 (React Native 0.88, New Architecture), Expo Router, strict TypeScript. Its own
   `app/AGENTS.md` holds the Expo rules (versioned docs, `npx expo install`, no hand-edited `ios/` or
   `android/`).
-  - `src/domain/`: pure TS, no React or Expo imports: money in integer cents (`allocate` is
-    cent-exact), `computeSplit`, `parseReceipt` / `groupIntoRows`. Every change here comes with tests
-    next to the file.
+  - `src/domain/`: the app's pure TS, no React or Expo imports: bill editing, `parseReceipt` /
+    `groupIntoRows`, the receipt review, the summary text. Every change here comes with tests next
+    to the file. Money and the split come from `@ticketsplit/split-core`.
   - `src/i18n/`: copy in `es.ts` (source, the launch market) and `en.ts`, typed to the same shape;
     `t.section.key`. No user-visible string literal in screens.
   - `src/features/bill-editor/`: the bill being edited lives in a Zustand store shared by every
@@ -50,6 +59,7 @@ anything. Why this product: `docs/market-research/market-research.md`. Status an
 ## Commands (from `app/`)
 
 ```bash
+(cd .. && npm install)   # dependencies of every workspace, at the root
 npm run lint && npm run typecheck && npm test   # what CI runs; all three before declaring done
 npm run ios | npm run android | npm run web
 npx expo-doctor
@@ -57,6 +67,7 @@ maestro test .maestro   # E2E flows; app open on the home screen of a simulator 
 (cd android && ./gradlew :receipt-ocr:testDebugUnitTest)   # Kotlin tests of the module
 (cd modules/receipt-ocr && swift test)                    # Swift tests of the module (Vision)
 npm run receipts:report   # the parser's accuracy over src/domain/__fixtures__/receipts
+npm test -w @ticketsplit/split-core   # the shared split (also: typecheck, build)
 ```
 
 Tests by layer: Jest for `src/domain` and stores (unit), the repository on real SQLite through sql.js
@@ -91,7 +102,8 @@ change native config through `app.json` or a config plugin, then rebuild.
   (`Feat`, `Fix`, `Refactor`, `Perf`, `Test`, `Docs`, `Build`, `Chore`); the title says what changes,
   in the imperative; the body says why, then bullets; `Closes #N` in the commit that finishes it.
 - Pull request titled like the ticket; body: context, a bullet per change, how it was verified,
-  `Closes #N`. Rebase-merged once `App lint, types and tests` is green. `main` never takes a direct
+  `Closes #N`. Rebase-merged once the required checks (`App lint, types and tests`,
+  `Packages types, tests and build`) are green. `main` never takes a direct
   push (rulesets in `.github/rulesets/`).
 - **No AI attribution anywhere**: no `Co-Authored-By` trailers and no "Generated with" footers in
   commits, pull requests or issues.

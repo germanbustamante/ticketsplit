@@ -1,4 +1,4 @@
-import { shareWithEveryone } from './bill';
+import { shareWithEveryone } from '@ticketsplit/split-core';
 import {
   addLine,
   addPerson,

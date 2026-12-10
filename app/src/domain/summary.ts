@@ -1,5 +1,4 @@
-import type { Bill, SplitResult } from './bill';
-import type { Cents } from './money';
+import type { Bill, SplitResult, Cents } from '@ticketsplit/split-core';
 
 export interface SummaryLabels {
   tip: string;

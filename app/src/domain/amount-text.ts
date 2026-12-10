@@ -1,4 +1,4 @@
-import type { Cents } from './money';
+import type { Cents } from '@ticketsplit/split-core';
 
 /** Cents as a receipt prints them, for editing: 1250 → "12,50" (or "12.50"), no currency. */
 export function centsToInput(cents: Cents, decimalSeparator: ',' | '.' = ','): string {

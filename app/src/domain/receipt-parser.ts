@@ -1,4 +1,4 @@
-import { parseAmount, type Cents } from './money';
+import { parseAmount, type Cents } from '@ticketsplit/split-core';
 
 /** A text fragment recognized by OCR. Coordinates are normalized (0..1), origin top-left. */
 export interface OcrBlock {

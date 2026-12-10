@@ -11,18 +11,22 @@ native module for receipt OCR (Kotlin + ML Kit, Swift + Vision).
 | Path | What |
 |---|---|
 | `app/` | Expo app (iOS, Android, web) |
-| `app/src/domain/` | Pure TS core: money, split calculation, receipt parser (unit tested) |
-| `server/` | *(later)* NestJS backend for shared sessions, see ADR 0001 |
+| `app/modules/receipt-ocr/` | Our Expo module: on-device receipt OCR (Kotlin + ML Kit, Swift + Vision) |
+| `app/src/domain/` | Pure TS: receipt parser, review rules, bill editing (unit tested) |
+| `packages/split-core/` | Money in integer cents and the split, shared by the app and the server (ADR 0003) |
+| `server/` | *(next)* NestJS backend for shared sessions, see ADR 0001 |
 | `docs/market-research/` | Market study that chose this idea (data, script, report) |
 | `docs/adr/` | Architecture decisions |
 | `docs/roadmap/` | One file per Epic |
 
 ## Run
 
+npm workspaces (ADR 0003): install once at the root.
+
 ```bash
-cd app
 npm install
-npm run ios        # or: npm run android / npm run web
+cd app
+npm run ios        # or: npm run android / npm run web (a development build, see CLAUDE.md)
 npm test
 npm run lint && npm run typecheck
 ```
@@ -30,4 +34,5 @@ npm run lint && npm run typecheck
 ## Status
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md): work is tracked as `TSA-N` / `TSB-N` tickets in GitHub Issues
-(ADR 0002). Done: market validation and setup (`TSA-1`). Next: the split on one phone (`TSA-7`).
+(ADR 0002). Done: market validation and setup (`TSA-1`), the split on one phone (`TSA-7`), scanning
+the receipt (`TSA-14`). Next: shared table sessions on the server (`TSB-1`).
