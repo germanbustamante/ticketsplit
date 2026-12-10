@@ -29,7 +29,12 @@ anything. Why this product: `docs/market-research/market-research.md`. Status an
     migration in `src/data/migrations/`; never edit one that has shipped. Screens reach data through
     `BillRepository` (`useBillRepository()`), never Drizzle directly. Repository tests run the real
     migrations on sql.js (`createTestDatabase()`).
-  - `modules/` *(TSA-15)*: the `receipt-ocr` Expo module (Kotlin + ML Kit, Swift + Vision).
+  - `modules/receipt-ocr/`: our Expo module that reads a receipt photo on the device
+    (`recognize(uri)` → text lines with frames normalized 0..1, top-left origin, EXIF rotation
+    applied). Android: ML Kit, bundled Latin model (`TSA-15`); iOS: Vision (`TSA-16`). Import it as
+    `@modules/receipt-ocr`. Fixture photos and their generator live in its `fixtures/`. In a
+    development build, `ticketsplit:///dev/ocr?uri=file:///…` runs it on an image already on the
+    device and shows what the parser makes of it.
 - `server/` *(TSB-2)*: NestJS backend, only for shared table sessions (ADR 0001).
 - `docs/adr/`: decisions. `docs/roadmap/`: one file per Epic.
 
@@ -40,6 +45,7 @@ npm run lint && npm run typecheck && npm test   # what CI runs; all three before
 npm run ios | npm run android | npm run web
 npx expo-doctor
 maestro test .maestro   # E2E flows; app open on the home screen of a simulator or emulator
+(cd android && ./gradlew :receipt-ocr:testDebugUnitTest)   # Kotlin tests of the module
 ```
 
 Tests by layer: Jest for `src/domain` and stores (unit), the repository on real SQLite through sql.js
