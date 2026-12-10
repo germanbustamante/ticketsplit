@@ -21,5 +21,6 @@ export function TextField({ ref, style, ...props }: TextInputProps & { ref?: Ref
 
 const styles = StyleSheet.create({
   // Padding comes from the row; the input fills it so the whole row is the tap target.
-  input: { flex: 1, minHeight: minTouchTarget - 16, paddingVertical: 0 },
+  // Android's EditText pads its text; zero it so typed text lines up with the row's other text.
+  input: { flex: 1, minHeight: minTouchTarget - 16, paddingVertical: 0, paddingHorizontal: 0 },
 });

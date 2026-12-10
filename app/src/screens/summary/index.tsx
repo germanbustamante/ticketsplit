@@ -17,8 +17,8 @@ import { setTip } from '@/domain/bill-editing';
 import { parseAmount } from '@/domain/money';
 import { summaryText } from '@/domain/summary';
 import { useApplyToBill, useBill } from '@/features/bill-editor/context';
-import { locale, t } from '@/i18n';
-import { formatMoney } from '@/i18n/format';
+import { t } from '@/i18n';
+import { decimalSeparator, formatMoney } from '@/i18n/format';
 import { maxContentWidth, spacing, useColors } from '@/theme';
 
 /** The tip choices offered, in the order of the segmented control. */
@@ -31,7 +31,6 @@ function optionOf(tip: Tip): TipOption {
   return 'other';
 }
 
-const decimalSeparator = (1.5).toLocaleString(locale).includes(',') ? ',' : '.';
 
 /** The end of the flow: the tip, and one amount per person that adds up to the cent. */
 export function Summary() {

@@ -11,3 +11,6 @@ const shortDate = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'shor
 export function formatShortDate(iso: string): string {
   return shortDate.format(new Date(iso));
 }
+
+/** The decimal separator the user's locale writes (and its number keyboard types). */
+export const decimalSeparator: ',' | '.' = (1.5).toLocaleString(locale).includes(',') ? ',' : '.';

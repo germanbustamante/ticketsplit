@@ -11,10 +11,10 @@ import { centsToInput } from '@/domain/amount-text';
 import { addLine, removeLine, updateLine } from '@/domain/bill-editing';
 import { parseAmount } from '@/domain/money';
 import { useApplyToBill, useBill } from '@/features/bill-editor/context';
-import { locale, t } from '@/i18n';
+import { t } from '@/i18n';
+import { decimalSeparator } from '@/i18n/format';
 import { spacing } from '@/theme';
 
-const decimalSeparator = (1.5).toLocaleString(locale).includes(',') ? ',' : '.';
 
 /** Adds a line to the bill, or edits one (`lineId`). Nothing changes until Save. */
 export function LineSheet({ lineId }: { lineId?: string }) {
