@@ -1,0 +1,53 @@
+import type { Strings } from './es';
+
+export const en: Strings = {
+  appName: 'TicketSplit',
+  common: {
+    cancel: 'Cancel',
+    delete: 'Delete',
+    done: 'Done',
+    save: 'Save',
+  },
+  home: {
+    newBill: 'New bill',
+    emptyTitle: 'Split the bill at the table',
+    emptyBody: 'Note what you ordered and who was there; the app splits it to the cent.',
+    people: (count: number) => (count === 1 ? '1 person' : `${count} people`),
+    deleteTitle: (title: string) => `Delete “${title}”?`,
+    deleteBody: 'It will be removed from this phone. This can’t be undone.',
+    billActions: (title: string) => `Options for ${title}`,
+    defaultTitle: (date: string) => `Bill, ${date}`,
+  },
+  bill: {
+    titleLabel: 'Bill name',
+    peopleSection: 'At the table',
+    addPerson: 'Add person',
+    personPlaceholder: 'Name',
+    remove: 'Remove',
+    removePerson: (name: string) => `Remove ${name}`,
+    linesSection: 'What you ordered',
+    addLine: 'Add line',
+    noLines: 'Nothing yet. Add each line of the receipt with its amount.',
+    noPeople: 'Add the people at the table.',
+    total: 'Total',
+    quantityTimes: (quantity: number) => `${quantity} ×`,
+    next: 'Split',
+  },
+  line: {
+    newTitle: 'New line',
+    editTitle: 'Edit line',
+    description: 'Description',
+    descriptionPlaceholder: 'Beer, sandwich…',
+    quantity: 'Quantity',
+    decrease: 'One less',
+    increase: 'One more',
+    amount: 'Line total',
+    amountPlaceholder: '0.00',
+    amountInvalid: 'Type an amount as on the receipt: 12.50',
+    descriptionMissing: 'Say what it is',
+    remove: 'Delete line',
+  },
+  errors: {
+    billNotFound: 'This bill no longer exists.',
+  },
+};

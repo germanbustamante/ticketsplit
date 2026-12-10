@@ -1,0 +1,13 @@
+import { formatCents, type Cents } from '@/domain/money';
+
+import { locale } from './index';
+
+export function formatMoney(cents: Cents, currency = 'EUR'): string {
+  return formatCents(cents, currency, locale);
+}
+
+const shortDate = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
+
+export function formatShortDate(iso: string): string {
+  return shortDate.format(new Date(iso));
+}
