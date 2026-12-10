@@ -14,6 +14,7 @@ native module for receipt OCR (Kotlin + ML Kit, Swift + Vision).
 | `app/modules/receipt-ocr/` | Our Expo module: on-device receipt OCR (Kotlin + ML Kit, Swift + Vision) |
 | `app/src/domain/` | Pure TS: receipt parser, review rules, bill editing (unit tested) |
 | `packages/split-core/` | Money in integer cents and the split, shared by the app and the server (ADR 0003) |
+| `packages/contract/` | The API contract: zod schemas shared by the app, the web page and the server (ADR 0005) |
 | `server/` | NestJS + PostgreSQL backend for shared table sessions (ADR 0001, ADR 0004) |
 | `docs/market-research/` | Market study that chose this idea (data, script, report) |
 | `docs/adr/` | Architecture decisions |
@@ -34,6 +35,7 @@ npm run lint && npm run typecheck
 The server (shared table sessions) needs Docker for its PostgreSQL:
 
 ```bash
+npm run build:packages
 cd server
 npm run db:up && cp .env.example .env
 npm run start:dev   # http://localhost:3000/health

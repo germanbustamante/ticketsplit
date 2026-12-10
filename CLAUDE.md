@@ -16,6 +16,9 @@ One repository, npm workspaces (ADR 0003): `npm install` at the root installs ev
   server so both reach the same cent. Pure TS, no dependencies; Jest tests next to each file. The app
   (Metro, Jest, `tsc`) uses its source directly; Node uses its compiled `dist/` (`npm run build -w
   @ticketsplit/split-core`).
+- `packages/contract/` (`@ticketsplit/contract`): the API contract (ADR 0005), zod schemas for
+  every request and response between the app, the guest web page and the server, with `LIMITS`.
+  Packaged like split-core; `npm run build:packages` at the root compiles every package for Node.
 - `app/`: Expo SDK 58 (React Native 0.88, New Architecture), Expo Router, strict TypeScript. Its own
   `app/AGENTS.md` holds the Expo rules (versioned docs, `npx expo install`, no hand-edited `ios/` or
   `android/`).
@@ -60,6 +63,11 @@ One repository, npm workspaces (ADR 0003): `npm install` at the root installs ev
   migration in `drizzle/`; migrations are applied at boot; never edit a merged one. Vitest:
   `src/**/*.spec.ts` (unit) and `test/**/*.e2e-spec.ts` (the real app on PostgreSQL in
   Testcontainers; Docker needed). oxlint, type-aware.
+  - `src/sessions/`: table sessions (`TSB-3`, ADR 0005): `POST /sessions`, `GET /sessions/:code`,
+    `POST /sessions/:code/guests`; hourly purge of expired ones. Bodies are validated with the
+    contract through `ZodValidationPipe`; time comes from the injected `Clock` (`CLOCK`), never
+    `new Date()`. e2e tests start the app with `startApp()` (`test/support/`), which gives a
+    `FakeClock` and can turn rate limits off.
 - `docs/adr/`: decisions. `docs/roadmap/`: one file per Epic.
 
 ## Commands (from `app/`)
@@ -73,12 +81,13 @@ maestro test .maestro   # E2E flows; app open on the home screen of a simulator 
 (cd android && ./gradlew :receipt-ocr:testDebugUnitTest)   # Kotlin tests of the module
 (cd modules/receipt-ocr && swift test)                    # Swift tests of the module (Vision)
 npm run receipts:report   # the parser's accuracy over src/domain/__fixtures__/receipts
-npm test -w @ticketsplit/split-core   # the shared split (also: typecheck, build)
+npm test -w packages   # the shared packages: split-core and contract (also: typecheck, build)
 ```
 
 Server (from `server/`):
 
 ```bash
+(cd .. && npm run build:packages) # the shared packages, compiled for Node; again after changing one
 npm run db:up                     # PostgreSQL in Docker Compose, waits until it is healthy
 cp .env.example .env              # once
 npm run start:dev                 # http://localhost:3000/health
