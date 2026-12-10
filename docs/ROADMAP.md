@@ -22,7 +22,7 @@ project.
 | Ticket | Epic | Status | Detail |
 |---|---|---|---|
 | `TSA-1` | Validation and setup | ✅ 2026-12-10 | [detail](roadmap/TSA-1-validation-and-setup.md) |
-| `TSA-7` | The split on one phone (MVP) | open | [detail](roadmap/TSA-7-the-split-on-one-phone.md) |
+| `TSA-7` | The split on one phone (MVP) | ✅ 2026-12-10 | [detail](roadmap/TSA-7-the-split-on-one-phone.md) |
 | `TSA-14` | Scan the receipt | open | [detail](roadmap/TSA-14-scan-the-receipt.md) |
 | `TSA-19` | Split at the table by QR (app side) | open, needs `TSB-1` | [detail](roadmap/TSA-19-split-at-the-table.md) |
 | `TSA-23` | Quality, release and visibility | open | [detail](roadmap/TSA-23-quality-and-release.md) |
