@@ -53,7 +53,13 @@ One repository, npm workspaces (ADR 0003): `npm install` at the root installs ev
     development build, `ticketsplit:///dev/ocr?uri=file:///…` runs it on an image already on the
     device and shows what the parser makes of it. The iOS side keeps its Vision + ImageIO code in
     `ios/Core/`, free of Expo, so the module's `Package.swift` runs it with `swift test` on a Mac.
-- `server/` *(TSB-2)*: NestJS backend, only for shared table sessions (ADR 0001).
+- `server/` (`@ticketsplit/server`): NestJS 12 as ESM, only for shared table sessions (ADR 0001;
+  how it is built: ADR 0004). Relative imports end in `.js`. Configuration comes only from the
+  environment, validated by `src/config/env.ts` at boot (`.env` from `.env.example` for local runs).
+  PostgreSQL via Drizzle: change `src/database/schema.ts`, then `npm run db:generate` writes the next
+  migration in `drizzle/`; migrations are applied at boot; never edit a merged one. Vitest:
+  `src/**/*.spec.ts` (unit) and `test/**/*.e2e-spec.ts` (the real app on PostgreSQL in
+  Testcontainers; Docker needed). oxlint, type-aware.
 - `docs/adr/`: decisions. `docs/roadmap/`: one file per Epic.
 
 ## Commands (from `app/`)
@@ -68,6 +74,15 @@ maestro test .maestro   # E2E flows; app open on the home screen of a simulator 
 (cd modules/receipt-ocr && swift test)                    # Swift tests of the module (Vision)
 npm run receipts:report   # the parser's accuracy over src/domain/__fixtures__/receipts
 npm test -w @ticketsplit/split-core   # the shared split (also: typecheck, build)
+```
+
+Server (from `server/`):
+
+```bash
+npm run db:up                     # PostgreSQL in Docker Compose, waits until it is healthy
+cp .env.example .env              # once
+npm run start:dev                 # http://localhost:3000/health
+npm run lint && npm run typecheck && npm test && npm run test:e2e   # what CI runs
 ```
 
 Tests by layer: Jest for `src/domain` and stores (unit), the repository on real SQLite through sql.js
@@ -103,7 +118,7 @@ change native config through `app.json` or a config plugin, then rebuild.
   in the imperative; the body says why, then bullets; `Closes #N` in the commit that finishes it.
 - Pull request titled like the ticket; body: context, a bullet per change, how it was verified,
   `Closes #N`. Rebase-merged once the required checks (`App lint, types and tests`,
-  `Packages types, tests and build`) are green. `main` never takes a direct
+  `Packages types, tests and build`, `Server lint, types and tests`) are green. `main` never takes a direct
   push (rulesets in `.github/rulesets/`).
 - **No AI attribution anywhere**: no `Co-Authored-By` trailers and no "Generated with" footers in
   commits, pull requests or issues.
