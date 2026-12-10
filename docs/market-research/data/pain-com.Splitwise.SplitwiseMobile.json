@@ -1,0 +1,83 @@
+{
+  "painPoints": [
+    {
+      "title": "Paywall Restrictions",
+      "summary": "Users are unable to add more than 4 expenses a day without paying for the service.",
+      "severity": 5,
+      "evidence": [
+        "\"You can't add more than 4 expenses a day without paying\""
+      ],
+      "nReviews": 28,
+      "sharePercent": 46
+    },
+    {
+      "title": "Excessive Advertising",
+      "summary": "Users are overwhelmed with ads and push notifications that are intrusive.",
+      "severity": 5,
+      "evidence": [
+        "\"bombarded with ads and push notifications that wouldn't stop\""
+      ],
+      "nReviews": 15,
+      "sharePercent": 25
+    },
+    {
+      "title": "Calculation Errors",
+      "summary": "Users have encountered issues with the application's calculation accuracy.",
+      "severity": 4,
+      "evidence": [
+        "\"Splitwise has become greedy and now required a paid membership\""
+      ],
+      "nReviews": 5,
+      "sharePercent": 8
+    },
+    {
+      "title": "Complex User Interface",
+      "summary": "Users find the application's user interface too complex to navigate.",
+      "severity": 4,
+      "evidence": [
+        "\"too complex\""
+      ],
+      "nReviews": 4,
+      "sharePercent": 7
+    },
+    {
+      "title": "Steep Subscription Pricing",
+      "summary": "Users are dissatisfied with the price jump from the free to the pro version.",
+      "severity": 4,
+      "evidence": [
+        "\"jump from free to pro version is very steep\""
+      ],
+      "nReviews": 4,
+      "sharePercent": 6
+    },
+    {
+      "title": "Payment Issues",
+      "summary": "Users have reported problems with payments, including lack of refunds.",
+      "severity": 5,
+      "evidence": [
+        "\"Scam. They refuse a refund after charging for a premium membership\""
+      ],
+      "nReviews": 3,
+      "sharePercent": 5
+    },
+    {
+      "title": "Platform Inconsistency",
+      "summary": "Users experience inconsistencies between the Android and iOS versions of the app.",
+      "severity": 3,
+      "evidence": [
+        "\"On android the edit function isn't the same as IOS\""
+      ],
+      "nReviews": 2,
+      "sharePercent": 3
+    }
+  ],
+  "overview": "The most prevalent pain points among users include paywall restrictions, excessive advertising, and payment issues, with complex UI and steep subscription pricing also being significant concerns.",
+  "analyzedReviews": 100,
+  "negativeReviews": 76,
+  "model": "glm-4-flash",
+  "generatedAt": "2026-12-10T11:37:35.778Z",
+  "shareMethod": "v2",
+  "cache": {
+    "hit": false
+  }
+}

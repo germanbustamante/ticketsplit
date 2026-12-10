@@ -1,0 +1,69 @@
+{
+  "painPoints": [
+    {
+      "title": "Unexpected Payment",
+      "summary": "Users complain about unexpected premium payments.",
+      "severity": 5,
+      "evidence": [
+        "Why should I have to pay for premium when the whole point of my buying the app was that it was supposed to be a one-time",
+        "Liked strict mode the most Unfortunately, this Feature is not free",
+        "at the end of my trial they automatically billed me from premium service instead of the normal"
+      ],
+      "nReviews": 5,
+      "sharePercent": 25
+    },
+    {
+      "title": "Blocking Issues",
+      "summary": "Users face problems with app blocking and location detection.",
+      "severity": 5,
+      "evidence": [
+        "Easy bypass with emergency mode",
+        "app still thinks I'm in a location where the apps are blocked! Even if i try and refresh by going on maps",
+        "block my phone some imp app like setting and playstore and I forgot the pin and there is no recovery option"
+      ],
+      "nReviews": 7,
+      "sharePercent": 35
+    },
+    {
+      "title": "App Functionality",
+      "summary": "Users report issues with app functionality and unlocking methods.",
+      "severity": 4,
+      "evidence": [
+        "would be so much safer if you could have several unlocking methods, like timer and email, or at least 2 emails",
+        "you can't strict mode a specific schedule. it's all the schedules are strict or none are",
+        "I can't get past the opening questions, the app just soft locks"
+      ],
+      "nReviews": 6,
+      "sharePercent": 30
+    },
+    {
+      "title": "Notification Overload",
+      "summary": "Users are overwhelmed by excessive notifications from the app.",
+      "severity": 4,
+      "evidence": [
+        "an absolutely insane amount of notifications from this app about the app itself. 19 today"
+      ],
+      "nReviews": 1,
+      "sharePercent": 5
+    },
+    {
+      "title": "Template Confusion",
+      "summary": "Users find the app's templates confusing.",
+      "severity": 3,
+      "evidence": [
+        "Templates are much confusing"
+      ],
+      "nReviews": 1,
+      "sharePercent": 5
+    }
+  ],
+  "overview": "Users are predominantly dissatisfied with unexpected payments, blocking issues, and app functionality, with a notable concern about notification overload and template confusion.",
+  "analyzedReviews": 100,
+  "negativeReviews": 27,
+  "model": "glm-4-flash",
+  "generatedAt": "2026-12-10T11:38:28.070Z",
+  "shareMethod": "v2",
+  "cache": {
+    "hit": false
+  }
+}
