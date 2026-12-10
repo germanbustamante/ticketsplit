@@ -2,6 +2,8 @@ import {
   analyticsConfig,
   createAnalytics,
   DEFAULT_HOST,
+  DEFERRED_QUEUE_LIMIT,
+  deferredClient,
   noopAnalytics,
   type AnalyticsClient,
 } from './analytics';
@@ -91,9 +93,26 @@ describe('analytics', () => {
     expect(PostHog).not.toHaveBeenCalled();
   });
 
-  it('starts PostHog anonymous, without GeoIP and capturing nothing but crashes', () => {
+  it('is a live facade in a build with a key, without loading PostHog up front', () => {
     process.env.EXPO_PUBLIC_POSTHOG_KEY = 'phc_test';
-    const { PostHog } = load();
+    const { analytics, noop, PostHog } = load();
+
+    expect(analytics).not.toBe(noop);
+    expect(PostHog).not.toHaveBeenCalled();
+  });
+});
+
+describe('createPostHogClient', () => {
+  afterEach(() => jest.resetModules());
+
+  it('starts PostHog anonymous, without GeoIP and capturing nothing but crashes', () => {
+    const PostHog = jest.fn(() => fakeClient());
+    jest.doMock('posthog-react-native', () => ({ __esModule: true, default: PostHog }));
+    jest.isolateModules(() => {
+      jest
+        .requireActual<typeof import('./posthog-client')>('./posthog-client')
+        .createPostHogClient({ apiKey: 'phc_test', host: DEFAULT_HOST });
+    });
 
     expect(PostHog).toHaveBeenCalledWith('phc_test', {
       host: DEFAULT_HOST,
@@ -105,5 +124,63 @@ describe('analytics', () => {
         autocapture: { uncaughtExceptions: true, unhandledRejections: true, console: false },
       },
     });
+  });
+});
+
+describe('deferredClient', () => {
+  function loader() {
+    let resolve!: (client: AnalyticsClient) => void;
+    let reject!: (error: Error) => void;
+    const promise = new Promise<AnalyticsClient>((res, rej) => {
+      resolve = res;
+      reject = rej;
+    });
+    return { load: () => promise, resolve, reject };
+  }
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+  it('replays what was sent before the client loaded, in order, then sends straight away', async () => {
+    const { load, resolve } = loader();
+    const client = fakeClient();
+    const deferred = deferredClient(load);
+
+    deferred.capture('guest_opened', {});
+    deferred.captureException('boom', { source: 'uncaught' });
+    expect(client.capture).not.toHaveBeenCalled();
+
+    resolve(client);
+    await settle();
+    expect(client.capture).toHaveBeenCalledWith('guest_opened', {});
+    expect(client.captureException).toHaveBeenCalledWith('boom', { source: 'uncaught' });
+    expect(client.capture.mock.invocationCallOrder[0]).toBeLessThan(
+      client.captureException.mock.invocationCallOrder[0]!,
+    );
+
+    deferred.capture('guest_finished', { claimedLines: 1 });
+    expect(client.capture).toHaveBeenLastCalledWith('guest_finished', { claimedLines: 1 });
+  });
+
+  it('keeps only the newest calls while it waits', async () => {
+    const { load, resolve } = loader();
+    const client = fakeClient();
+    const deferred = deferredClient(load);
+
+    for (let n = 0; n < DEFERRED_QUEUE_LIMIT + 5; n++) deferred.capture(`event-${n}`);
+    resolve(client);
+    await settle();
+
+    expect(client.capture).toHaveBeenCalledTimes(DEFERRED_QUEUE_LIMIT);
+    expect(client.capture.mock.calls[0]?.[0]).toBe('event-5');
+  });
+
+  it('drops everything when the client never loads', async () => {
+    const { load, reject } = loader();
+    const deferred = deferredClient(load);
+    deferred.capture('guest_opened', {});
+
+    reject(new Error('offline'));
+    await settle();
+
+    expect(() => deferred.capture('guest_finished', { claimedLines: 1 })).not.toThrow();
   });
 });

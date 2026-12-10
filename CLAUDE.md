@@ -15,7 +15,8 @@ The server and the shared packages live in `germanbustamante/ticketsplit-server`
 installs `@ticketsplit/split-core` (money in integer cents, `allocate`, `parseAmount`, `formatCents`,
 the bill and `computeSplit`, so the server reaches the same cent) and, from `TSA-20`,
 `@ticketsplit/contract` (the API's zod schemas and `LIMITS`, ADR 0005 there) as release tarballs: the
-URL in `package.json`, the integrity hash in `package-lock.json`. A change to either is a pull
+URL in `package.json`, the integrity hash in `package-lock.json`. They ship ES modules (from 2.0.0),
+so `jest.config.js` has Jest compile them like Expo's own packages. A change to either is a pull
 request and a release over there, then `npm install <new tarball URL>` here; never copy their code.
 
 - `src/domain/`: the app's pure TS, no React or Expo imports: bill editing, `parseReceipt` /
@@ -60,7 +61,9 @@ request and a release over there, then `npm install <new tarball URL>` here; nev
 - `src/features/analytics/`: crash reports and the go-to-store metric's events, on PostHog
   (`TSA-25`, `TSA-27`). Code calls `analytics.track(event, properties)` with a typed event from
   `AnalyticsEvents`, or `analytics.captureError(error, source)`; never PostHog directly. A build
-  without `EXPO_PUBLIC_POSTHOG_KEY` sends nothing. Properties are counts and kinds: never a name,
+  without `EXPO_PUBLIC_POSTHOG_KEY` sends nothing and never loads PostHog's SDK; with one, the SDK
+  arrives on demand (`posthog-client.ts`, only through `import()`), so on the web it is a chunk of
+  its own the guest page never waits for (`TSA-31`). Properties are counts and kinds: never a name,
   an amount, a bill title or a table code (`docs/privacy.md` lists what leaves the phone; change
   it with the code). The root layout's `ErrorBoundary` reports a screen that fails to render.
 - `src/domain/__fixtures__/receipts/`: the receipts the parser is measured on (real OCR output
