@@ -19,6 +19,8 @@ anything. Why this product: `docs/market-research/market-research.md`. Status an
     screen of that bill (a ref-counted registry), written through to SQLite with a debounce and
     flushed when the last screen of the bill closes or the app goes to the background.
   - `src/app/`: routes only. Screen bodies live in `src/screens/`, shared UI in `src/components/`.
+    Routes are typed: after adding one, if `typecheck` says it doesn't exist, the generated
+    `.expo/types/router.d.ts` is stale; delete it and start Metro again to regenerate it.
   - `src/theme/`: the one source of design tokens (TSA-13). Colours come from `useColors()` (a hook:
     Android's dynamic colours are re-read when light/dark changes), text from `ThemedText variant=`;
     no hex, font size or spacing literal outside `src/theme/`. Before building a control, check

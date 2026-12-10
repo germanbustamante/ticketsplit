@@ -3,7 +3,10 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { router } from 'expo-router';
+
 import { Avatar } from '@/components/avatar';
+import { Button } from '@/components/button';
 import { Row, Section } from '@/components/grouped-list';
 import { ThemedText } from '@/components/themed-text';
 import { computeSplit, participantsOf, toggleEveryone, toggleParticipant } from '@/domain/bill';
@@ -119,6 +122,11 @@ export function Assign() {
             ? t.assign.allAssigned
             : t.assign.unassignedLeft(formatMoney(unassignedCents, bill.currency))}
         </ThemedText>
+        <Button
+          title={t.assign.next}
+          testID="to-summary"
+          onPress={() => router.push({ pathname: '/bill/[id]/summary', params: { id: bill.id } })}
+        />
       </View>
     </View>
   );
