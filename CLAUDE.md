@@ -127,9 +127,9 @@ change native config through `app.json` or a config plugin, then rebuild.
   --platform android`, then `./gradlew assembleRelease` in `android/` (signed with the debug
   keystore: installs anywhere, Play refuses it). Store signing, build numbers and the
   `EXPO_PUBLIC_*` URLs per environment are EAS's; nothing of them goes in the repository.
-- Releases (ADR 0008), from the first store build on: tickets land on `development`, a version is
-  frozen in `release/X.Y.Z` (fixes only), and reaches `main` with a merge commit and a `vX.Y.Z` tag.
-  Until then, everything still goes to `main`.
+- Tester builds (ADR 0008): TestFlight, Play's internal track and an EAS-signed APK on a GitHub
+  Release; never a store's production track. Each comes from a tag `vX.Y.Z` on `main`, the same
+  as `version` in `app.json`.
 
 ## Workflow (ADR 0002)
 

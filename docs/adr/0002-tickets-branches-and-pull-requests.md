@@ -28,8 +28,9 @@ one-person team, so it reads the same way. Unlike Fuelvo, the app and the backen
 - **Pull requests:** titled like the ticket, body = context, a bullet per change, how it was verified,
   `Closes #N`. Merged by **rebase** once `App lint, types and tests` is green; the branch is deleted on
   merge. Rulesets in `.github/rulesets/` enforce it.
-- **Before the stores:** the `development` → `release/X.Y.Z` → `main` release flow from fuelvo-app
-  is added in its own ticket when the app is about to be published (`TSA-26`): ADR 0008.
+- **Before the stores:** tester builds come from a tag `vX.Y.Z` on `main`, and the app is not
+  going to the stores (ADR 0008). fuelvo-app's `development` → `release/X.Y.Z` → `main` flow is
+  added only if that changes.
 
 ## Consequences
 
