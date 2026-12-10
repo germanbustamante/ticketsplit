@@ -1,4 +1,4 @@
-// Builds the receipt fixtures of app/src/domain/__fixtures__/receipts with Vision, the engine the
+// Builds the receipt fixtures of src/domain/__fixtures__/receipts with Vision, the engine the
 // iOS app runs, so what the parser is measured on is real OCR output, noise included.
 //
 //   swift run receipt-fixtures capture <photo.jpg> <fixture.json>

@@ -1,13 +1,13 @@
 name: Native modules
 
-# The Kotlin and Swift code of app/modules: runs only when it changes, since generating the
+# The Kotlin and Swift code of modules/: runs only when it changes, since generating the
 # native project and booting the native toolchains takes minutes the JS checks don't need.
 on:
   push:
     branches: [main]
-    paths: ['app/modules/**', '.github/workflows/native-modules.yml']
+    paths: ['modules/**', '.github/workflows/native-modules.yml']
   pull_request:
-    paths: ['app/modules/**', '.github/workflows/native-modules.yml']
+    paths: ['modules/**', '.github/workflows/native-modules.yml']
 
 concurrency:
   group: native-modules-${{ github.ref }}
@@ -31,9 +31,8 @@ jobs:
       - run: npm ci
       # android/ is generated (Continuous Native Generation), never committed.
       - run: npx expo prebuild --platform android --no-install
-        working-directory: app
       - run: ./gradlew :receipt-ocr:testDebugUnitTest --console=plain
-        working-directory: app/android
+        working-directory: android
 
   ios:
     name: iOS module unit tests
@@ -43,4 +42,4 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: swift test
-        working-directory: app/modules/receipt-ocr
+        working-directory: modules/receipt-ocr

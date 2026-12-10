@@ -1,6 +1,6 @@
 # ADR 0003: One repository, npm workspaces, shared code in packages
 
-- Status: accepted
+- Status: superseded by ADR 0006
 - Date: 2026-12-10
 
 ## Context

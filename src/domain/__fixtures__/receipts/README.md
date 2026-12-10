@@ -24,7 +24,7 @@ entries from `ocr`, or blank their `text`.
 - **From the phone** (a development build): open `ticketsplit:///dev/ocr`, *Pick a photo*, then
   *Copy as fixture*. It copies the engine's OCR and the parser's reading as a draft of `expected`:
   correct it against the paper, then save it here as `real-<place>-<n>.json`.
-- **From photos on a Mac** (Vision): from `app/modules/receipt-ocr`,
+- **From photos on a Mac** (Vision): from `modules/receipt-ocr`,
   `swift run receipt-fixtures capture <photo.jpg> ../../src/domain/__fixtures__/receipts/real-<place>-<n>.json`,
   then fill in `expected`.
 
@@ -35,4 +35,4 @@ A receipt the parser gets wrong is the point: commit it with `knownIssue`, or wi
 `synthetic-*.json` are invented receipts (no real place or price) covering layouts the parser must
 handle. Their `render` rows are drawn as a photo and read by Vision:
 `swift run receipt-fixtures synthesize ../../src/domain/__fixtures__/receipts/synthetic-*.json`
-(from `app/modules/receipt-ocr`). Re-running it refreshes `ocr`; `expected` is never touched.
+(from `modules/receipt-ocr`). Re-running it refreshes `ocr`; `expected` is never touched.
