@@ -11,7 +11,9 @@ describe('resolveColors', () => {
   });
 
   it('falls back to an explicit light/dark pair on the web', () => {
-    const select = jest.spyOn(Platform, 'select').mockImplementation((spec) => (spec as { default: unknown }).default);
+    const select = jest
+      .spyOn(Platform, 'select')
+      .mockImplementation((spec) => (spec as { default: unknown }).default);
     expect(resolveColors('light').background).toBe('#ffffff');
     expect(resolveColors('dark').background).toBe('#000000');
     select.mockRestore();
