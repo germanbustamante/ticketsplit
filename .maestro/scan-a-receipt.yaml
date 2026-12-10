@@ -1,8 +1,9 @@
 # Scan a receipt from the photo library, check it against the printed TOTAL, correct it, and get
-# the bill it makes. The fixture's five lines add up to its TOTAL, 28,80. Starts on the home screen.
+# the bill it makes. The fixture's five lines add up to its TOTAL, 28,80. Launches the app first.
 appId: com.germandebustamante.ticketsplit
 tags: [scan]
 ---
+- launchApp
 - addMedia:
     - media/bar-la-esquina.jpg
 # Right after adding media the iOS simulator can swallow the picker's presentation: settle, and
