@@ -1,5 +1,5 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
-import type { CreateSessionResponse } from '@ticketsplit/contract';
+import { SESSION_EVENTS, type CreateSessionResponse } from '@ticketsplit/contract';
 import type { Bill } from '@ticketsplit/split-core';
 import { Alert, type AlertButton } from 'react-native';
 
@@ -8,11 +8,18 @@ import { analytics } from '@/features/analytics';
 import { memoryOpenTableStore, type OpenTableStore } from '@/features/table/open-table-store';
 import { TableServicesProvider, type TableServices } from '@/features/table/services';
 import { TableApiError, type TableApi } from '@/features/table/table-api';
+import { t } from '@/i18n';
 import { renderWithBill } from '@/test/bill-editor';
+import { fakeConnect, sessionView } from '@/test/live-table';
 
 import { TableScreen } from './index';
 
 jest.mock('expo-secure-store', () => ({}));
+jest.mock('expo-router', () => ({
+  ...jest.requireActual('expo-router'),
+  router: { replace: jest.fn() },
+}));
+const { router } = jest.requireMock('expo-router') as { router: { replace: jest.Mock } };
 jest.mock('react-native-qrcode-svg', () => {
   const { Text } = jest.requireActual<typeof import('react-native')>('react-native');
   return {
@@ -58,7 +65,14 @@ async function renderTable({
   endpoints?: TableServices['endpoints'];
   forBill?: Bill;
 } = {}) {
-  const services: TableServices = { api, store, endpoints, now: () => NOW };
+  const sockets = fakeConnect();
+  const services: TableServices = {
+    api,
+    store,
+    endpoints,
+    connect: sockets.connect,
+    now: () => NOW,
+  };
   const utils = await renderWithBill(
     <TableServicesProvider services={services}>
       <TableScreen />
@@ -67,8 +81,46 @@ async function renderTable({
   );
   // The open table is read from the store once, asynchronously.
   await act(async () => {});
-  return { ...utils, api, store };
+  return { ...utils, editor: utils.store, api, store, sockets };
 }
+
+/** The table as the server sends it once Ana took two beers and Marta, a new guest, one. */
+const claimed = sessionView({
+  code,
+  version: 4,
+  people: [
+    { id: 'ana', name: 'Ana', joined: true },
+    { id: 'marta', name: 'Marta', joined: true },
+  ],
+  lines: bill.lines,
+  assignments: { beer: { ana: 2, marta: 1 } },
+  split: {
+    shares: [
+      { personId: 'ana', subtotalCents: 500, tipCents: 0, totalCents: 500 },
+      { personId: 'marta', subtotalCents: 250, tipCents: 0, totalCents: 250 },
+    ],
+    linesTotalCents: 750,
+    unassignedCents: 0,
+    unassignedLineIds: [],
+    tipCents: 0,
+    grandTotalCents: 750,
+  },
+});
+
+async function openTableWithClaims(api = fakeApi()) {
+  const store = memoryOpenTableStore();
+  await store.set('b1', created);
+  const rendered = await renderTable({ api, store });
+  await rendered.sockets.socket.fire('connect');
+  await rendered.sockets.socket.fire(SESSION_EVENTS.updated, claimed);
+  return rendered;
+}
+
+const confirmBring = async () => {
+  await fireEvent.press(screen.getByTestId('bring-claims'));
+  const buttons: AlertButton[] = jest.mocked(Alert.alert).mock.calls.at(-1)?.[2] ?? [];
+  await act(async () => buttons.find((b) => b.style !== 'cancel')?.onPress?.());
+};
 
 const confirmLastAlert = async () => {
   const buttons: AlertButton[] = jest.mocked(Alert.alert).mock.calls.at(-1)?.[2] ?? [];
@@ -81,6 +133,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  router.replace.mockClear();
   jest.restoreAllMocks();
   jest.useRealTimers();
 });
@@ -235,5 +288,80 @@ describe('TableScreen', () => {
     expect(screen.queryByTestId('table-qr')).toBeNull();
     expect(screen.getByTestId('table-problem')).toBeOnTheScreen();
     expect(await store.get('b1')).toBeNull();
+  });
+});
+
+describe('TableScreen, with the table open', () => {
+  it('watches the table as the host, with the host token', async () => {
+    const store = memoryOpenTableStore();
+    await store.set('b1', created);
+    const { sockets } = await renderTable({ store });
+
+    expect(sockets.socket.url).toBe('http://api');
+    expect(sockets.socket.auth).toEqual({ code, token: 'host-token' });
+    expect(screen.getByTestId('live-connecting')).toBeOnTheScreen();
+    expect(screen.getByTestId('bring-claims')).toBeDisabled();
+  });
+
+  it('shows who is at the table and what each owes as the claims arrive', async () => {
+    await openTableWithClaims();
+
+    expect(screen.getByTestId('diner-ana')).toHaveTextContent(`Ana${t.table.joined}`, {
+      exact: false,
+    });
+    expect(screen.getByTestId('diner-ana-total')).toHaveTextContent(/5[,.]00/);
+    expect(screen.getByTestId('diner-marta-total')).toHaveTextContent(/2[,.]50/);
+    expect(screen.getByText(t.table.allAssigned)).toBeOnTheScreen();
+    expect(screen.getByTestId('bring-claims')).toBeEnabled();
+  });
+
+  it('brings the claims into the bill, closes the table and goes to settle the rest', async () => {
+    const { api, store, editor, sockets } = await openTableWithClaims();
+
+    await confirmBring();
+
+    expect(editor.getState().bill.assignments).toEqual({ beer: { ana: 2, marta: 1 } });
+    expect(api.close).toHaveBeenCalledWith(code, 'host-token');
+    expect(await store.get('b1')).toBeNull();
+    expect(sockets.socket.disconnected).toBe(true);
+    expect(router.replace).toHaveBeenCalledWith({
+      pathname: '/bill/[id]/assign',
+      params: { id: 'b1' },
+    });
+  });
+
+  it('keeps the claims in the bill and the table open when closing fails', async () => {
+    const api = fakeApi();
+    api.close.mockRejectedValueOnce(new TableApiError('offline', 'Network request failed'));
+    const { editor } = await openTableWithClaims(api);
+
+    await confirmBring();
+
+    expect(editor.getState().bill.people).toEqual([
+      { id: 'ana', name: 'Ana' },
+      { id: 'marta', name: 'Marta' },
+    ]);
+    expect(editor.getState().bill.assignments).toEqual({ beer: { ana: 2, marta: 1 } });
+    expect(screen.getByTestId('table-problem')).toBeOnTheScreen();
+    expect(screen.getByTestId('table-qr')).toBeOnTheScreen();
+    expect(router.replace).not.toHaveBeenCalled();
+  });
+
+  it('says so while the connection is down, and keeps the last table it saw', async () => {
+    const { sockets } = await openTableWithClaims();
+
+    await sockets.socket.fire('disconnect', 'transport close');
+
+    expect(screen.getByTestId('live-reconnecting')).toBeOnTheScreen();
+    expect(screen.getByTestId('diner-ana-total')).toHaveTextContent(/5[,.]00/);
+  });
+
+  it('says the server no longer has the table, and still lets the host bring what it saw', async () => {
+    const { sockets } = await openTableWithClaims();
+
+    await sockets.socket.fire('disconnect', 'io server disconnect');
+
+    expect(screen.getByTestId('live-gone')).toBeOnTheScreen();
+    expect(screen.getByTestId('bring-claims')).toBeEnabled();
   });
 });

@@ -111,6 +111,19 @@ export const es = {
     close: 'Cerrar la mesa',
     closeTitle: '¿Cerrar la mesa?',
     closeBody: 'Nadie podrá marcar más líneas. La cuenta sigue en tu móvil.',
+    atTable: 'En la mesa',
+    joined: 'Ha entrado',
+    notJoined: 'Aún no ha entrado',
+    connecting: 'Conectando con la mesa…',
+    reconnecting: 'Sin conexión. Reconectando…',
+    liveGone:
+      'La mesa ya no está abierta en el servidor. Puedes traer lo último que se marcó, o cerrarla y abrirla otra vez.',
+    unassigned: (amount: string) => `Quedan ${amount} sin marcar`,
+    allAssigned: 'Toda la cuenta está repartida.',
+    bring: 'Traer el reparto',
+    bringTitle: '¿Traer el reparto y cerrar la mesa?',
+    bringBody:
+      'Lo que ha marcado cada uno pasa a la cuenta y nadie podrá marcar más. Lo que quede sin marcar lo repartes tú.',
     offline:
       'Sin conexión. Para abrir la mesa hace falta internet; mientras, puedes repartir la cuenta en este móvil.',
     untitledBill: 'Cuenta',

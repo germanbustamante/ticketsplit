@@ -110,6 +110,19 @@ export const en: Strings = {
     close: 'Close the table',
     closeTitle: 'Close the table?',
     closeBody: 'Nobody can tick more lines. The bill stays on your phone.',
+    atTable: 'At the table',
+    joined: 'Joined',
+    notJoined: 'Not here yet',
+    connecting: 'Connecting to the table…',
+    reconnecting: 'Offline. Reconnecting…',
+    liveGone:
+      'The server no longer has this table open. You can bring over what was last ticked, or close it and open it again.',
+    unassigned: (amount: string) => `${amount} still unticked`,
+    allAssigned: 'The whole bill is split.',
+    bring: 'Bring the split over',
+    bringTitle: 'Bring the split over and close the table?',
+    bringBody:
+      'What everyone ticked goes into the bill, and nobody can tick more. You split whatever is left.',
     offline:
       "You're offline. Opening the table needs the internet; meanwhile you can split the bill on this phone.",
     untitledBill: 'Bill',

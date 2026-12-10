@@ -46,8 +46,10 @@ request and a release over there, then `npm install <new tarball URL>` here; nev
   Where the server lives: `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_WEB_URL` (see `.env.example`); a
   development build without them uses Metro's host on ports 3000 (API) and 8081 (web).
   `live-table.ts` (`useLiveTable`) is the live connection to a table, for the guest page and the
-  host's phone alike: Socket.IO with the contract's events, the highest `version` wins, a refused
-  or closed table stays so. `createHttp` (`http.ts`) is the REST client both sides share.
+  host's phone alike (the host connects with the host token and watches the claims, `TSA-22`): Socket.IO with the contract's events, the highest `version` wins, a refused
+  or closed table stays so. `createHttp` (`http.ts`) is the REST client both sides share. "Traer el reparto" brings the
+  table's claims into the bill (`applyTableClaims` in `src/domain/table-claims.ts`: for the lines
+  the table had, its shares win; guests who claimed something become people) and closes it.
 - `src/app/(app)/` is the app on the host's phone (its layout opens SQLite and the bill editors);
   `src/app/t/[code].tsx` is the guest page (`TSA-21`), opened from the QR in any browser, which
   must load neither. Its logic is in `src/features/guest/` (REST to take a seat, the seat kept in

@@ -100,8 +100,9 @@ export function useTable(bill: Bill) {
     }
   }
 
-  async function close() {
-    if (state.status !== 'open' || !api) return;
+  /** Resolves to whether the table is closed now; when not, `problem` says why. */
+  async function close(): Promise<boolean> {
+    if (state.status !== 'open' || !api) return false;
     const { table } = state;
     setProblem(null);
     setState({ ...state, status: 'closing' });
@@ -111,13 +112,14 @@ export function useTable(bill: Bill) {
       if (kindOf(error) !== 'rejected') {
         setProblem(kindOf(error));
         setState({ ...state, status: 'open' });
-        return;
+        return false;
       }
       // The server no longer takes our token: nothing to close from here; it expires on its own.
       setProblem('close-rejected');
     }
     await store.remove(billId);
     setState({ status: 'closed' });
+    return true;
   }
 
   return {
