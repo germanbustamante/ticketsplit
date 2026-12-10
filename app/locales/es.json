@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "TicketSplit usa la cámara para hacer una foto al ticket y leerlo en el móvil; la foto no sale de él."
+  }
+}

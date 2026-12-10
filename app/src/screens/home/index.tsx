@@ -1,5 +1,6 @@
+import { isAvailable as canReadReceipts } from '@modules/receipt-ocr';
 import { router } from 'expo-router';
-import { Alert, FlatList, StyleSheet, View } from 'react-native';
+import { Alert, FlatList, Linking, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
@@ -9,6 +10,7 @@ import type { BillSummary } from '@/data/bill-repository';
 import { useBillRepository } from '@/data/data-provider';
 import { createBill } from '@/features/bills/create-bill';
 import { useBillSummaries } from '@/features/bills/use-bill-summaries';
+import { pickReceiptPhoto, type PhotoSource } from '@/features/scan/pick-receipt-photo';
 import { t } from '@/i18n';
 import { formatMoney, formatShortDate } from '@/i18n/format';
 import { maxContentWidth, radius, spacing, useColors } from '@/theme';
@@ -22,6 +24,26 @@ export function Home() {
   const startBill = async () => {
     const id = await createBill(repository);
     router.push({ pathname: '/bill/[id]', params: { id } });
+  };
+
+  const scan = async (source: PhotoSource) => {
+    const result = await pickReceiptPhoto(source);
+    switch (result.kind) {
+      case 'picked':
+        router.push({ pathname: '/scan', params: { uri: result.uri } });
+        return;
+      case 'denied':
+        Alert.alert(t.home.cameraDeniedTitle, t.home.cameraDeniedBody, [
+          { text: t.common.cancel, style: 'cancel' },
+          { text: t.home.openSettings, onPress: () => void Linking.openSettings() },
+        ]);
+        return;
+      case 'unavailable':
+        Alert.alert(t.home.cameraUnavailable);
+        return;
+      case 'cancelled':
+        return;
+    }
   };
 
   const confirmDelete = (bill: BillSummary) => {
@@ -87,7 +109,29 @@ export function Home() {
         )}
       />
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
-        <Button title={t.home.newBill} onPress={startBill} testID="new-bill" />
+        {canReadReceipts() ? (
+          <>
+            <Button title={t.home.scan} onPress={() => scan('camera')} testID="scan-camera" />
+            <View style={styles.secondaryActions}>
+              <Button
+                title={t.home.fromLibrary}
+                variant="secondary"
+                onPress={() => scan('library')}
+                style={styles.flex}
+                testID="scan-library"
+              />
+              <Button
+                title={t.home.byHand}
+                variant="secondary"
+                onPress={startBill}
+                style={styles.flex}
+                testID="new-bill"
+              />
+            </View>
+          </>
+        ) : (
+          <Button title={t.home.newBill} onPress={startBill} testID="new-bill" />
+        )}
       </View>
     </View>
   );
@@ -113,7 +157,10 @@ const styles = StyleSheet.create({
   },
   empty: { gap: spacing.sm, paddingTop: spacing.lg },
   rowText: { flex: 1, gap: spacing.xxs },
+  secondaryActions: { flexDirection: 'row', gap: spacing.sm },
+  flex: { flex: 1 },
   footer: {
+    gap: spacing.sm,
     paddingHorizontal: spacing.md,
     paddingTop: spacing.sm,
     width: '100%',

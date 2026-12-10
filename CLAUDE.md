@@ -25,6 +25,11 @@ anything. Why this product: `docs/market-research/market-research.md`. Status an
     Android's dynamic colours are re-read when light/dark changes), text from `ThemedText variant=`;
     no hex, font size or spacing literal outside `src/theme/`. Before building a control, check
     whether `@expo/ui` has it (sheets, pickers, switches, grouped forms); native beats custom.
+  - `src/features/scan/`: the photo comes from the system camera or photo picker
+    (`expo-image-picker`: native UI we don't maintain, no photos permission), then `/scan?uri=`
+    reads it (`useReceiptReading`) and the user checks it against the printed TOTAL before it
+    becomes a bill. The review's rules (draft lines, totals, title guess) are pure, in
+    `src/domain/receipt-review.ts`.
   - `src/data/`: SQLite (expo-sqlite + Drizzle). `schema.ts` → `npm run db:generate` writes a new
     migration in `src/data/migrations/`; never edit one that has shipped. Screens reach data through
     `BillRepository` (`useBillRepository()`), never Drizzle directly. Repository tests run the real

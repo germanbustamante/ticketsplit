@@ -29,6 +29,17 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   if (error) return <DatabaseError error={error} />;
   if (!success) return null;
+  return <BillRepositoryProvider repository={repository}>{children}</BillRepositoryProvider>;
+}
+
+/** Hands a repository to the screens below; the app's comes from DataProvider, tests pass their own. */
+export function BillRepositoryProvider({
+  repository,
+  children,
+}: {
+  repository: BillRepository;
+  children: ReactNode;
+}) {
   return <BillRepositoryContext value={repository}>{children}</BillRepositoryContext>;
 }
 

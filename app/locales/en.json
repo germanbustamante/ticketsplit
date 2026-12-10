@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "TicketSplit uses the camera to photograph the receipt and read it on this phone; the photo never leaves it."
+  }
+}

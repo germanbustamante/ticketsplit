@@ -1,0 +1,88 @@
+# Scan a receipt from the photo library, check it against the printed TOTAL, correct it, and get
+# the bill it makes. The fixture's five lines add up to its TOTAL, 28,80. Starts on the home screen.
+appId: com.germandebustamante.ticketsplit
+tags: [scan]
+---
+- addMedia:
+    - ../modules/receipt-ocr/fixtures/bar-la-esquina.jpg
+# Right after adding media the iOS simulator can swallow the picker's presentation: settle, and
+# tap again if no photo shows up.
+- waitForAnimationToEnd:
+    timeout: 3000
+- retry:
+    maxRetries: 2
+    commands:
+      - tapOn:
+          id: scan-library
+      - extendedWaitUntil:
+          visible: "(Foto|Photo)(, | hecha | taken ).*"
+          timeout: 10000
+# The system photo picker, newest photo first. Its copy follows the device language.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "(Foto|Photo), [^,]+, [^,]+"
+          index: 0
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: "(Foto hecha|Photo taken).*"
+          index: 0
+      # Newer Android pickers confirm the selection.
+      - tapOn:
+          text: "(Hecho|Done)"
+          optional: true
+- extendedWaitUntil:
+    visible:
+      id: review-create
+    timeout: 30000
+- assertVisible:
+    id: review-amount-0
+    text: "3[,.]00"
+# Take the first line out: the check shows the 3,00 it leaves missing against the TOTAL.
+- tapOn: "(Quitar|Remove) (Cañas|Ca.as)"
+- scrollUntilVisible:
+    element:
+      id: review-verdict
+- assertVisible:
+    id: review-verdict
+    text: "(Faltan|.*) 3[,.]00.*"
+# Add it back by hand (now the last line): the lines match the TOTAL again.
+- tapOn:
+    id: review-add-line
+- inputText: Cañas de la casa
+- tapOn:
+    id: review-amount-4
+- inputText: "3,00"
+- scrollUntilVisible:
+    element:
+      id: review-verdict
+- assertVisible:
+    id: review-verdict
+    text: "(Cuadra con el ticket.|Matches the receipt.)"
+- tapOn:
+    id: review-create
+- assertVisible:
+    id: bill-title
+    text: Bar La Esquina
+# Rows read as one element on iOS ("Cañas de la casa, 3,00 €"), hence the trailing ".*".
+- assertVisible: "Cañas de la casa.*"
+- assertVisible: ".*28[,.]80.*"
+# The review replaced itself with the bill: back goes straight to the history.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: TicketSplit
+- assertVisible:
+    id: new-bill
+- assertVisible: "Bar La Esquina.*28[,.]80.*"
