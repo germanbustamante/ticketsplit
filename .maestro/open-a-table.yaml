@@ -1,9 +1,10 @@
 # Open a bill to the table: its QR and link appear, and the host closes it again. Needs the server
 # (ticketsplit-server) reachable from the device: in development, `adb reverse tcp:3000 tcp:3000`
-# on Android, or EXPO_PUBLIC_API_URL. Starts on the home screen.
+# on Android, or EXPO_PUBLIC_API_URL. Launches the app first.
 appId: com.germandebustamante.ticketsplit
 tags: [table, server]
 ---
+- launchApp
 - tapOn:
     id: new-bill
 - tapOn:

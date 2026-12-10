@@ -68,7 +68,7 @@ npm install
 npm run lint && npm run typecheck && npm test   # what CI runs; all three before declaring done
 npm run ios | npm run android | npm run web
 npx expo-doctor
-maestro test .maestro   # E2E flows; app open on the home screen of a simulator or emulator
+maestro test .maestro   # E2E flows; each launches the app (a dev build reopens its last bundle)
 maestro test --exclude-tags server .maestro   # the same, without a local server
 (cd android && ./gradlew :receipt-ocr:testDebugUnitTest)   # Kotlin tests of the module
 (cd modules/receipt-ocr && swift test)                    # Swift tests of the module (Vision)
@@ -77,7 +77,9 @@ npm run receipts:report   # the parser's accuracy over src/domain/__fixtures__/r
 
 Tests by layer: Jest for `src/domain` and stores (unit), the repository on real SQLite through sql.js
 (integration), screens with React Native Testing Library (`renderWithBill` in `src/test/`), and
-Maestro flows in `.maestro/` for the real app (E2E; CI runs them from `TSA-24`). Tests must not
+Maestro flows in `.maestro/` for the real app (E2E; the `E2E` workflow runs them on an Android
+emulator against a release build, without the `server` ones). A file a flow needs (a photo) goes
+in `.maestro/media/`: Maestro refuses a folder run that reaches outside it. Tests must not
 depend on the machine's locale: match amounts with `/13[,.]90/`.
 
 ## Running on devices (development builds, TSA-8)
