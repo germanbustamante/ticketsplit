@@ -45,6 +45,16 @@ request and a release over there, then `npm install <new tarball URL>` here; nev
   through `useTableServices()`, so tests swap in fakes with `TableServicesProvider`.
   Where the server lives: `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_WEB_URL` (see `.env.example`); a
   development build without them uses Metro's host on ports 3000 (API) and 8081 (web).
+  `live-table.ts` (`useLiveTable`) is the live connection to a table, for the guest page and the
+  host's phone alike: Socket.IO with the contract's events, the highest `version` wins, a refused
+  or closed table stays so. `createHttp` (`http.ts`) is the REST client both sides share.
+- `src/app/(app)/` is the app on the host's phone (its layout opens SQLite and the bill editors);
+  `src/app/t/[code].tsx` is the guest page (`TSA-21`), opened from the QR in any browser, which
+  must load neither. Its logic is in `src/features/guest/` (REST to take a seat, the seat kept in
+  localStorage per table) and its UI in `src/screens/guest/`. What a guest owes always comes from
+  the server's `view.split`: the page never adds amounts up. The web build is a single-page app
+  (`"output": "single"`): `npx expo export -p web` writes `dist/`, which any static host serves
+  with every path falling back to `index.html`.
 - `src/features/analytics/`: crash reports and the go-to-store metric's events, on PostHog
   (`TSA-25`, `TSA-27`). Code calls `analytics.track(event, properties)` with a typed event from
   `AnalyticsEvents`, or `analytics.captureError(error, source)`; never PostHog directly. A build
@@ -103,6 +113,11 @@ change native config through `app.json` or a config plugin, then rebuild.
   shares the Mac's network. The app finds the server on Metro's host, so open the development
   build on `http://localhost:8081`, not the Mac's LAN address: a new Wi-Fi changes that address and
   the table then times out.
+- **The guest page** in development: `npm run web`, then `http://localhost:8081/t/<code>` (the code
+  is the end of the table's link). The browser only reaches the server if the server's
+  `CORS_ORIGINS` (`TSB-8`) includes the page's origin: `http://localhost:8081` is in its
+  `.env.example`; to open the page from a real phone, add the Mac's LAN origin
+  (`http://192.168.x.y:8081`) too.
 - After the first native build, JS-only work needs just `npx expo start --dev-client`; rebuild only
   when a native dependency or `app.json` changes.
 - The dev launcher asks on Android for "nearby devices" (to find Metro on the LAN): not needed with

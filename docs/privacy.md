@@ -14,6 +14,11 @@ our server (`ticketsplit-server`) so the guests can claim their lines. It lives 
 host closes the table or it expires (24 h), then it is deleted with everything it held. Whoever
 has the table's link can see it: the code in the link is 128 random bits.
 
+A guest who opens the link (TSA-21) sends the name they pick or type, and the lines they tick, to
+the same table, with the same lifetime. Their browser keeps which seat is theirs (the person's id
+and a token for this table) in localStorage, so reloading the page keeps it; no cookie is set, and
+nothing else is stored.
+
 ## Crash reports and three counts (TSA-25, TSA-27)
 
 Only builds given a PostHog key (`EXPO_PUBLIC_POSTHOG_KEY`) send anything; development builds and
