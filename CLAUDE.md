@@ -122,8 +122,14 @@ change native config through `app.json` or a config plugin, then rebuild.
   when a native dependency or `app.json` changes.
 - The dev launcher asks on Android for "nearby devices" (to find Metro on the LAN): not needed with
   `adb reverse`, deny it. Release builds don't carry it.
-- `eas.json` holds the `development`, `preview` and `production` profiles for later (`TSA-26`); no
-  Expo account is needed for local builds.
+- `eas.json` holds the `development`, `preview` and `production` profiles (`TSA-26`, ADR 0008); no
+  Expo account is needed for local builds. A release build without EAS: `npx expo prebuild
+  --platform android`, then `./gradlew assembleRelease` in `android/` (signed with the debug
+  keystore: installs anywhere, Play refuses it). Store signing, build numbers and the
+  `EXPO_PUBLIC_*` URLs per environment are EAS's; nothing of them goes in the repository.
+- Releases (ADR 0008), from the first store build on: tickets land on `development`, a version is
+  frozen in `release/X.Y.Z` (fixes only), and reaches `main` with a merge commit and a `vX.Y.Z` tag.
+  Until then, everything still goes to `main`.
 
 ## Workflow (ADR 0002)
 
