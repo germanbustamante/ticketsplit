@@ -1,8 +1,10 @@
 # Create a bill by hand: two people, two lines, the total adds up, and it stays in the history.
-# Starts on the home screen. Run: maestro test .maestro  (TSA-24 runs it on release builds in CI)
+# Launches the app first (a development build reopens its last bundle). Run: maestro test .maestro
+# (the E2E workflow runs it on a release build in CI)
 appId: com.germandebustamante.ticketsplit
 tags: [bill]
 ---
+- launchApp
 - assertVisible:
     id: new-bill
 - tapOn:
