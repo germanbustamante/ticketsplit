@@ -43,7 +43,7 @@ What only Germán can do, in this order:
    the Play Console; after that, a Google service account key added with `eas credentials` lets
    `eas submit -p android` do it (internal track, draft, as `eas.json` says).
 5. [ ] **iOS:** the Apple Developer Program (yearly fee), then `eas build -p ios --profile production`
-   (EAS creates the distribution certificate and profile with his Apple ID) and
+   (EAS creates the distribution certificate and profile with the owner's Apple ID) and
    `eas submit -p ios` to TestFlight. The App Store Connect app id it asks for goes into
    `submit.production.ios.ascAppId`.
 6. [ ] **Release flow:** with the first build, cut `release/1.0.0` and apply the rulesets as
