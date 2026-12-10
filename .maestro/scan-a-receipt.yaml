@@ -4,7 +4,7 @@ appId: com.germandebustamante.ticketsplit
 tags: [scan]
 ---
 - addMedia:
-    - ../modules/receipt-ocr/fixtures/bar-la-esquina.jpg
+    - media/bar-la-esquina.jpg
 # Right after adding media the iOS simulator can swallow the picker's presentation: settle, and
 # tap again if no photo shows up.
 - waitForAnimationToEnd:
