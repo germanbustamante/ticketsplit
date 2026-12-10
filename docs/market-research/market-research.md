@@ -116,3 +116,29 @@ Datos en bruto en `data/` y script en `market.mjs`.
 - Y que **al menos 3 personas que no te conocen** la pidan o la reutilicen.
 
 Si no se cumple, se queda como proyecto de portfolio en GitHub.
+
+## 6. Revisión de la competencia (10 de diciembre de 2026, tras construir el MVP)
+
+Antes de decidir si ir a las tiendas, se buscó otra vez quién hace "cada amigo marca lo suyo desde su
+móvil, sin instalar nada", el diferencial de la sección 2. Esta vez se miraron funciones dentro de
+apps grandes, webs y bancos, no solo apps de la categoría.
+
+| Quién | Qué hace | Fuente |
+|---|---|---|
+| **Splitwise Itemize** (14 de octubre de 2026) | Gratis. Foto del ticket; solo una persona necesita la app, los demás entran por QR sin descargar nada ni registrarse. Hoy en EE. UU. y Reino Unido, "con planes de llegar a más mercados en los próximos meses" | [nota de prensa](https://www.splitwise.com/press/splitwise-launches-new-feature-that-takes-the-awkwardness-out-of-splitting-the-check) |
+| **Revolut** | Dentro de "Dividir la cuenta": escanea el ticket, asigna cada producto y cobra en la misma app | [ayuda de Revolut](https://help.revolut.com/es-ES/help/transfers/internal-transfers/splitting-bill-using-receipts/) |
+| **Snapatab** | Web gratis en español: foto, QR, cada uno marca lo suyo en el navegador, con Bizum e IVA | [blog de Snapatab](https://www.snapatab.com/es/blog/how-to-split-restaurant-bill-by-item) |
+| **ticketsplit.app** (WAD, México) | Web: mesa virtual por QR, cada uno anota lo suyo. **Usa nuestro nombre de trabajo** | [ticketsplit.app](https://ticketsplit.app/) |
+| Tab, Tab.team, Snapplit (open source), SnapFair | Escanear y reclamar por enlace o QR | [Tab](https://apps.apple.com/app/id595068606), [Tab.team](https://alternativeto.net/software/tab-team/about/), [Snapplit](https://www.producthunt.com/products/snapplit) |
+| Pago en mesa de los restaurantes (Yumminn, TPVs) | El comensal escanea el QR de la mesa y paga sus platos | [Techni-Web](https://techni-web.es/blog/pagos-con-codigos-qr/), [Nexho](https://www.somosnexho.com/articulos/como-funciona-el-pago-en-mesa) |
+
+**Qué queda del diferencial de la sección 2:**
+1. El QR sin instalar ya no es nuestro: lo tiene Splitwise gratis, y llegará a España.
+2. Leer el ticket en el móvil y sin conexión no lo nota el usuario.
+3. "España primero" lo cubre ya Snapatab, y Revolut está en los móviles de nuestro público.
+4. El riesgo de la sección 2, "los incumbentes podrían copiar la función", ya se ha cumplido.
+
+**Decisión del dueño del producto:** no publicar en las tiendas. TicketSplit queda como proyecto de
+portfolio público, con builds para testers (TestFlight, prueba interna de Play y un APK en GitHub
+Releases; ADR 0008). La métrica de la sección 5 se mantiene: si los testers la cumplen, se vuelve a
+plantear. Si eso pasara, el nombre habría que cambiarlo antes de crear las fichas de las tiendas.

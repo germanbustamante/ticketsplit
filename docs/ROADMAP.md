@@ -13,12 +13,14 @@ priority. Mint the number here, then open the issue: `TSA-N` in this repository,
 | `P2` | Medium: planned for the next phase |
 | `P3` | Low: nice to have, when time allows |
 
-**Next available ticket: TSA-30 · TSB-9**
+**Next available ticket: TSA-31 · TSB-9**
 
-The go-to-store metric (market research, section 5): in two weeks of TestFlight / Play internal
-testing, 10+ real meals, at least 60 % of the guests who scan the QR finish their part, and 3+
-people who don't know the owner ask for it or use it again. Otherwise it stays a GitHub portfolio
-project.
+**Decision (2026-12-10): no store release.** A second look at the market found the differentiator
+already shipped (Splitwise Itemize, Snapatab and others; market research, section 6), so TicketSplit
+is a public portfolio project whose builds go to testers (ADR 0008). The go-to-store metric
+(market research, section 5) stays as the signal that would reopen the decision: in two weeks of
+TestFlight / Play internal testing, 10+ real meals, at least 60 % of the guests who scan the QR
+finish their part, and 3+ people who don't know the owner ask for it or use it again.
 
 | Ticket | Epic | Status | Detail |
 |---|---|---|---|
