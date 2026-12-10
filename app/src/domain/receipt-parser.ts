@@ -28,14 +28,56 @@ export interface ParsedReceipt {
   mismatchCents: Cents | null;
 }
 
+/** Steepest tilt searched, as a slope in normalized units (dy per dx); ±0.3 covers ~10° on a receipt. */
+const MAX_SLOPE = 0.3;
+const SLOPE_STEP = 0.0025;
+
 /**
- * Groups OCR fragments into visual rows: fragments whose vertical centers fall within half a
- * line height of each other belong to the same row; each row is read left to right.
+ * The tilt of the text in a photo, as the slope (in the image's normalized coordinates) along
+ * which most fragments line up. OCR frames are upright boxes, so on a tilted receipt the price at
+ * the right of a row sits above or below its description; searching the slope at which the most
+ * left/right pairs line up recovers it (a projection-profile deskew). Upright receipts give 0.
+ */
+export function estimateSlope(blocks: readonly OcrBlock[]): number {
+  const points = blocks.map((b) => ({
+    cx: b.x + b.width / 2,
+    cy: b.y + b.height / 2,
+    h: b.height,
+  }));
+  let best = { slope: 0, score: 0 };
+  const steps = Math.round(MAX_SLOPE / SLOPE_STEP);
+  for (let step = 0; step <= 2 * steps; step++) {
+    // 0, +1, -1, +2, -2…: on a tie the gentler slope wins, so an upright receipt stays at 0.
+    const magnitude = Math.ceil(step / 2) * SLOPE_STEP;
+    const slope = step % 2 === 1 ? magnitude : magnitude === 0 ? 0 : -magnitude;
+    let score = 0;
+    for (let i = 0; i < points.length; i++) {
+      for (let j = i + 1; j < points.length; j++) {
+        const a = points[i];
+        const b = points[j];
+        // Only fragments side by side tell the slope; stacked ones say nothing about it.
+        if (Math.abs(a.cx - b.cx) < 0.15) continue;
+        const dy = Math.abs(a.cy - slope * a.cx - (b.cy - slope * b.cx));
+        // A pair counts fully when level, less as it drifts apart: the peak is the true slope,
+        // not the edge of the range where pairs still pass.
+        score += Math.max(0, 1 - dy / (0.3 * Math.min(a.h, b.h)));
+      }
+    }
+    if (score > best.score) best = { slope, score };
+  }
+  return best.slope;
+}
+
+/**
+ * Groups OCR fragments into visual rows: once the photo's tilt is taken out, fragments whose
+ * vertical centers fall within half a line height of each other belong to the same row; each row
+ * is read left to right.
  */
 export function groupIntoRows(blocks: readonly OcrBlock[]): string[] {
-  const sorted = blocks
-    .filter((b) => b.text.trim().length > 0)
-    .map((b) => ({ ...b, cy: b.y + b.height / 2 }))
+  const texts = blocks.filter((b) => b.text.trim().length > 0);
+  const slope = estimateSlope(texts);
+  const sorted = texts
+    .map((b) => ({ ...b, cy: b.y + b.height / 2 - slope * (b.x + b.width / 2) }))
     .sort((a, b) => a.cy - b.cy);
 
   const rows: (typeof sorted)[] = [];
@@ -134,7 +176,13 @@ export function parseReceipt(rows: readonly string[]): ParsedReceipt {
     if (quantity === null && unitCents && unitCents > 0 && lineTotal % unitCents === 0) {
       quantity = lineTotal / unitCents;
     }
-    lines.push({ description, quantity: quantity && quantity > 0 ? quantity : 1, unitCents, totalCents: lineTotal, source });
+    lines.push({
+      description,
+      quantity: quantity && quantity > 0 ? quantity : 1,
+      unitCents,
+      totalCents: lineTotal,
+      source,
+    });
   }
 
   const linesTotalCents = lines.reduce((sum, l) => sum + l.totalCents, 0);

@@ -30,6 +30,9 @@ anything. Why this product: `docs/market-research/market-research.md`. Status an
     reads it (`useReceiptReading`) and the user checks it against the printed TOTAL before it
     becomes a bill. The review's rules (draft lines, totals, title guess) are pure, in
     `src/domain/receipt-review.ts`.
+  - `src/domain/__fixtures__/receipts/`: the receipts the parser is measured on (real OCR output
+    and what the paper says; its README says how to add one). A parser change must keep them all
+    read right; a receipt it can't read yet carries `knownIssue`.
   - `src/data/`: SQLite (expo-sqlite + Drizzle). `schema.ts` → `npm run db:generate` writes a new
     migration in `src/data/migrations/`; never edit one that has shipped. Screens reach data through
     `BillRepository` (`useBillRepository()`), never Drizzle directly. Repository tests run the real
@@ -53,6 +56,7 @@ npx expo-doctor
 maestro test .maestro   # E2E flows; app open on the home screen of a simulator or emulator
 (cd android && ./gradlew :receipt-ocr:testDebugUnitTest)   # Kotlin tests of the module
 (cd modules/receipt-ocr && swift test)                    # Swift tests of the module (Vision)
+npm run receipts:report   # the parser's accuracy over src/domain/__fixtures__/receipts
 ```
 
 Tests by layer: Jest for `src/domain` and stores (unit), the repository on real SQLite through sql.js

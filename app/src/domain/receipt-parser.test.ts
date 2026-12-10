@@ -1,4 +1,4 @@
-import { groupIntoRows, parseReceipt } from './receipt-parser';
+import { estimateSlope, groupIntoRows, parseReceipt, type OcrBlock } from './receipt-parser';
 
 const BAR_TICKET = `
 BAR LA ESQUINA
@@ -25,7 +25,13 @@ describe('parseReceipt', () => {
   const result = parseReceipt(BAR_TICKET);
 
   it('reads every item line with quantity and total', () => {
-    expect(result.lines.map(({ description, quantity, totalCents }) => ({ description, quantity, totalCents }))).toEqual([
+    expect(
+      result.lines.map(({ description, quantity, totalCents }) => ({
+        description,
+        quantity,
+        totalCents,
+      })),
+    ).toEqual([
       { description: 'CAÑA', quantity: 2, totalCents: 480 },
       { description: 'TINTO VERANO', quantity: 1, totalCents: 300 },
       { description: 'RACION CALAMARES', quantity: 2, totalCents: 1900 },
@@ -81,4 +87,64 @@ describe('groupIntoRows', () => {
 
     expect(rows).toEqual(['CAÑA 2,40', 'AGUA 1,80']);
   });
+
+  /** A receipt photographed at a tilt: centers on a row climb `slope` per unit of width. */
+  function tilted(slope: number): OcrBlock[] {
+    const rows = [
+      ['2 CAÑAS', '3,00'],
+      ['1 SALMOREJO', '6,50'],
+      ['2 PAVIAS DE BACALAO', '7,00'],
+      ['1 SOLOMILLO AL WHISKY', '9,80'],
+      ['TOTAL', '26,30'],
+    ];
+    return rows.flatMap(([name, price], i) => {
+      const y = 0.2 + i * 0.05;
+      return [
+        { text: name, x: 0.08, y: y + slope * 0.28, width: 0.4, height: 0.025 },
+        { text: price, x: 0.8, y: y + slope * 0.85, width: 0.1, height: 0.025 },
+      ];
+    });
+  }
+
+  it.each([0.04, -0.06, 0.12])(
+    'takes the tilt of a hand-held photo out first (slope %p)',
+    (slope) => {
+      expect(groupIntoRows(tilted(slope))).toEqual([
+        '2 CAÑAS 3,00',
+        '1 SALMOREJO 6,50',
+        '2 PAVIAS DE BACALAO 7,00',
+        '1 SOLOMILLO AL WHISKY 9,80',
+        'TOTAL 26,30',
+      ]);
+    },
+  );
+});
+
+describe('estimateSlope', () => {
+  it('finds no tilt on an upright receipt', () => {
+    expect(estimateSlope(tiltedBy(0))).toBe(0);
+  });
+
+  it('finds the tilt the rows were photographed at', () => {
+    expect(estimateSlope(tiltedBy(0.05))).toBeCloseTo(0.05, 2);
+    expect(estimateSlope(tiltedBy(-0.08))).toBeCloseTo(-0.08, 2);
+  });
+
+  it('says nothing about a single column of text', () => {
+    const column = [0.1, 0.2, 0.3].map((y) => ({
+      text: 'GRACIAS',
+      x: 0.3,
+      y,
+      width: 0.3,
+      height: 0.02,
+    }));
+    expect(estimateSlope(column)).toBe(0);
+  });
+
+  function tiltedBy(slope: number): OcrBlock[] {
+    return [0, 1, 2, 3, 4, 5].flatMap((i) => [
+      { text: `PLATO ${i}`, x: 0.1, y: 0.1 + i * 0.06 + slope * 0.25, width: 0.3, height: 0.02 },
+      { text: `${i},00`, x: 0.8, y: 0.1 + i * 0.06 + slope * 0.85, width: 0.1, height: 0.02 },
+    ]);
+  }
 });

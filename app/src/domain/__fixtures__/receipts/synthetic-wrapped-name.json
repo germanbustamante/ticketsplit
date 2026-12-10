@@ -1,0 +1,129 @@
+{
+  "engine" : "vision",
+  "expected" : {
+    "lines" : [
+      {
+        "description" : "SECRETO IBERICO CON PATATAS",
+        "quantity" : 1,
+        "totalCents" : 1450
+      },
+      {
+        "description" : "CERVEZA",
+        "quantity" : 2,
+        "totalCents" : 500
+      },
+      {
+        "description" : "FLAMENQUIN",
+        "quantity" : 1,
+        "totalCents" : 1200
+      }
+    ],
+    "printedTotalCents" : 3150
+  },
+  "note" : "A dish name that runs onto a second row, without a price.",
+  "ocr" : [
+    {
+      "height" : 0.050000000000000003,
+      "text" : "VENTA EL CRUCE",
+      "width" : 0.28439999999999999,
+      "x" : 0.066699999999999995,
+      "y" : 0.1464
+    },
+    {
+      "height" : 0.067900000000000002,
+      "text" : "1 SECRETO IBERICO CON PATATAS",
+      "width" : 0.5958,
+      "x" : 0.058299999999999998,
+      "y" : 0.33929999999999999
+    },
+    {
+      "height" : 0.050000000000000003,
+      "text" : "A LO POBRE",
+      "width" : 0.20669999999999999,
+      "x" : 0.10440000000000001,
+      "y" : 0.44290000000000002
+    },
+    {
+      "height" : 0.058999999999999997,
+      "text" : "2 CERVEZA",
+      "width" : 0.18690000000000001,
+      "x" : 0.064299999999999996,
+      "y" : 0.5383
+    },
+    {
+      "height" : 0.057099999999999998,
+      "text" : "1 FLAMENQUIN",
+      "width" : 0.2467,
+      "x" : 0.064399999999999999,
+      "y" : 0.63929999999999998
+    },
+    {
+      "height" : 0.058000000000000003,
+      "text" : "TOTAL",
+      "width" : 0.10680000000000001,
+      "x" : 0.064399999999999999,
+      "y" : 0.83169999999999999
+    },
+    {
+      "height" : 0.078600000000000003,
+      "text" : "14,50",
+      "width" : 0.1089,
+      "x" : 0.82889999999999997,
+      "y" : 0.33929999999999999
+    },
+    {
+      "height" : 0.085699999999999998,
+      "text" : "5,00",
+      "width" : 0.088900000000000007,
+      "x" : 0.84889999999999999,
+      "y" : 0.53210000000000002
+    },
+    {
+      "height" : 0.085699999999999998,
+      "text" : "12,00",
+      "width" : 0.1089,
+      "x" : 0.82889999999999997,
+      "y" : 0.6321
+    },
+    {
+      "height" : 0.089300000000000004,
+      "text" : "31,50",
+      "width" : 0.1089,
+      "x" : 0.82889999999999997,
+      "y" : 0.82499999999999996
+    }
+  ],
+  "render" : {
+    "rows" : [
+      [
+        "VENTA EL CRUCE"
+      ],
+      [
+        ""
+      ],
+      [
+        "1 SECRETO IBERICO CON PATATAS",
+        "14,50"
+      ],
+      [
+        "  A LO POBRE"
+      ],
+      [
+        "2 CERVEZA",
+        "5,00"
+      ],
+      [
+        "1 FLAMENQUIN",
+        "12,00"
+      ],
+      [
+        ""
+      ],
+      [
+        "TOTAL",
+        "31,50"
+      ]
+    ]
+  },
+  "source" : "synthetic"
+}
