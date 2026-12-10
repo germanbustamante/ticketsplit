@@ -4,7 +4,7 @@ import { useStore } from 'zustand';
 
 import { ThemedText } from '@/components/themed-text';
 import { useBillRepository } from '@/data/data-provider';
-import type { Bill } from '@/domain/bill';
+import type { Bill } from '@ticketsplit/split-core';
 import { t } from '@/i18n';
 import { spacing } from '@/theme';
 

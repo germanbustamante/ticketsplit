@@ -2,7 +2,7 @@ import { Pressable, ScrollView, StyleSheet } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { ThemedText } from '@/components/themed-text';
-import type { Person } from '@/domain/bill';
+import type { Person } from '@ticketsplit/split-core';
 import { t } from '@/i18n';
 import { minTouchTarget, radius, spacing, useColors } from '@/theme';
 

@@ -1,5 +1,5 @@
 import { centsToInput } from './amount-text';
-import { parseAmount } from './money';
+import { parseAmount } from '@ticketsplit/split-core';
 
 describe('centsToInput', () => {
   it('prints cents the way a receipt does', () => {

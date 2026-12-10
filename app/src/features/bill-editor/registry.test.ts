@@ -1,5 +1,5 @@
 import type { BillRepository, BillSummary } from '@/data/bill-repository';
-import type { Bill } from '@/domain/bill';
+import type { Bill } from '@ticketsplit/split-core';
 import { addPerson, emptyBill } from '@/domain/bill-editing';
 
 import { createBillEditorRegistry } from './registry';

@@ -12,9 +12,9 @@ import { Row, Section } from '@/components/grouped-list';
 import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
 import { centsToInput } from '@/domain/amount-text';
-import { computeSplit, type Tip } from '@/domain/bill';
+import { computeSplit, type Tip } from '@ticketsplit/split-core';
 import { setTip } from '@/domain/bill-editing';
-import { parseAmount } from '@/domain/money';
+import { parseAmount } from '@ticketsplit/split-core';
 import { summaryText } from '@/domain/summary';
 import { useApplyToBill, useBill } from '@/features/bill-editor/context';
 import { t } from '@/i18n';
@@ -30,7 +30,6 @@ function optionOf(tip: Tip): TipOption {
   if (tip.kind === 'percent' && (tip.percent === 5 || tip.percent === 10)) return tip.percent;
   return 'other';
 }
-
 
 /** The end of the flow: the tip, and one amount per person that adds up to the cent. */
 export function Summary() {

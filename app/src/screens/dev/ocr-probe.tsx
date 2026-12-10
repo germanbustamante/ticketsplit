@@ -7,7 +7,7 @@ import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { ThemedText } from '@/components/themed-text';
-import { formatCents } from '@/domain/money';
+import { formatCents } from '@ticketsplit/split-core';
 import { groupIntoRows, parseReceipt, type ParsedReceipt } from '@/domain/receipt-parser';
 import { pickReceiptPhoto } from '@/features/scan/pick-receipt-photo';
 import { spacing } from '@/theme';

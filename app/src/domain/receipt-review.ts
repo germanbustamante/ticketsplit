@@ -1,6 +1,6 @@
 import { centsToInput } from './amount-text';
 import type { LineInput } from './bill-editing';
-import { parseAmount, type Cents } from './money';
+import { parseAmount, type Cents } from '@ticketsplit/split-core';
 import type { ParsedReceipt } from './receipt-parser';
 
 /**

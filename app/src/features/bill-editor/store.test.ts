@@ -1,4 +1,4 @@
-import type { Bill } from '@/domain/bill';
+import type { Bill } from '@ticketsplit/split-core';
 import { addPerson, emptyBill, renameBill } from '@/domain/bill-editing';
 
 import { createBillEditorStore } from './store';

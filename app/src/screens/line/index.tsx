@@ -9,12 +9,11 @@ import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
 import { centsToInput } from '@/domain/amount-text';
 import { addLine, removeLine, updateLine } from '@/domain/bill-editing';
-import { parseAmount } from '@/domain/money';
+import { parseAmount } from '@ticketsplit/split-core';
 import { useApplyToBill, useBill } from '@/features/bill-editor/context';
 import { t } from '@/i18n';
 import { decimalSeparator } from '@/i18n/format';
 import { spacing } from '@/theme';
-
 
 /** Adds a line to the bill, or edits one (`lineId`). Nothing changes until Save. */
 export function LineSheet({ lineId }: { lineId?: string }) {

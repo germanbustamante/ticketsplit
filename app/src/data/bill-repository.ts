@@ -1,8 +1,7 @@
 import { asc, desc, eq, sql } from 'drizzle-orm';
 import type { BaseSQLiteDatabase } from 'drizzle-orm/sqlite-core';
 
-import type { Assignments, Bill, Tip } from '@/domain/bill';
-import type { Cents } from '@/domain/money';
+import type { Assignments, Bill, Tip, Cents } from '@ticketsplit/split-core';
 
 import * as schema from './schema';
 

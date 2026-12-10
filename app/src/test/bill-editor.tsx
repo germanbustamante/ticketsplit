@@ -2,7 +2,7 @@ import { render } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import type { Bill } from '@/domain/bill';
+import type { Bill } from '@ticketsplit/split-core';
 import { BillEditorStoreProvider } from '@/features/bill-editor/context';
 import { createBillEditorStore } from '@/features/bill-editor/store';
 

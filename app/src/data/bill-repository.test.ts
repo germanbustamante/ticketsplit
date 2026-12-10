@@ -1,4 +1,4 @@
-import type { Bill } from '@/domain/bill';
+import type { Bill } from '@ticketsplit/split-core';
 
 import { DrizzleBillRepository } from './bill-repository';
 import { createTestDatabase } from './test-database';

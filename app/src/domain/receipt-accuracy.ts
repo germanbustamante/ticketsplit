@@ -1,4 +1,4 @@
-import type { Cents } from './money';
+import type { Cents } from '@ticketsplit/split-core';
 import type { ParsedReceipt } from './receipt-parser';
 
 /** What a receipt really says, written by a person from the paper. */
