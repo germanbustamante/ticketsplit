@@ -24,6 +24,9 @@ concurrency:
 
 env:
   API_LEVEL: 35
+  # A phone the size the flows were written on: the default AVD is small enough that the keyboard
+  # hides buttons the flows tap.
+  AVD_PROFILE: pixel_7
   MAESTRO_VERSION: 2.13.0
 
 jobs:
@@ -69,7 +72,7 @@ jobs:
           path: |
             ~/.android/avd/*
             ~/.android/adb*
-          key: avd-${{ env.API_LEVEL }}-google_apis-x86_64
+          key: avd-${{ env.API_LEVEL }}-google_apis-x86_64-${{ env.AVD_PROFILE }}
 
       - name: Create the emulator snapshot
         if: steps.avd-cache.outputs.cache-hit != 'true'
@@ -78,6 +81,7 @@ jobs:
           api-level: ${{ env.API_LEVEL }}
           target: google_apis
           arch: x86_64
+          profile: ${{ env.AVD_PROFILE }}
           force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
@@ -89,12 +93,13 @@ jobs:
           api-level: ${{ env.API_LEVEL }}
           target: google_apis
           arch: x86_64
+          profile: ${{ env.AVD_PROFILE }}
           force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: |
             adb install -r android/app/build/outputs/apk/release/app-release.apk
-            maestro test --exclude-tags server --format junit --output maestro-report.xml --debug-output maestro-debug .maestro
+            maestro test --exclude-tags server --format junit --output maestro-report.xml --test-output-dir maestro-output --debug-output maestro-debug .maestro
 
       - name: Keep the report and the screenshots
         if: failure()
@@ -103,5 +108,6 @@ jobs:
           name: maestro-android
           path: |
             maestro-report.xml
+            maestro-output/
             maestro-debug/
           retention-days: 14
