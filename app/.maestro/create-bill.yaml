@@ -1,0 +1,53 @@
+# Create a bill by hand: two people, two lines, the total adds up, and it stays in the history.
+# Starts on the home screen. Run: maestro test .maestro  (TSA-24 runs it on release builds in CI)
+appId: com.germandebustamante.ticketsplit
+tags: [bill]
+---
+- assertVisible:
+    id: new-bill
+- tapOn:
+    id: new-bill
+- tapOn:
+    id: new-person
+- inputText: Ana
+- pressKey: Enter
+- inputText: Luis
+- pressKey: Enter
+# The name field keeps focus to add people in a row; on iOS the keyboard then covers the lines.
+# (Not on Android: there Maestro's hideKeyboard is the back button, which leaves the screen.)
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - hideKeyboard
+- tapOn:
+    id: add-line
+- inputText: Cerveza
+- tapOn:
+    id: line-amount
+- inputText: "7,50"
+- tapOn:
+    id: save-line
+- tapOn:
+    id: add-line
+- inputText: Montadito de pringá
+- tapOn:
+    id: line-amount
+- inputText: "6,40"
+- tapOn:
+    id: save-line
+- assertVisible: ".*13[,.]90.*"
+# Back to the history: the system back on Android, the header's back button on iOS.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: TicketSplit
+- assertVisible:
+    id: bill-0
+- assertVisible: ".*13[,.]90.*"
