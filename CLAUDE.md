@@ -14,6 +14,10 @@ anything. Why this product: `docs/market-research/market-research.md`. Status an
     cent-exact), `computeSplit`, `parseReceipt` / `groupIntoRows`. Every change here comes with tests
     next to the file.
   - `src/app/`: routes only. Screen bodies live in `src/screens/`, shared UI in `src/components/`.
+  - `src/theme/`: the one source of design tokens (TSA-13). Colours come from `useColors()` (a hook:
+    Android's dynamic colours are re-read when light/dark changes), text from `ThemedText variant=`;
+    no hex, font size or spacing literal outside `src/theme/`. Before building a control, check
+    whether `@expo/ui` has it (sheets, pickers, switches, grouped forms); native beats custom.
   - `modules/` *(TSA-15)*: the `receipt-ocr` Expo module (Kotlin + ML Kit, Swift + Vision).
 - `server/` *(TSB-2)*: NestJS backend, only for shared table sessions (ADR 0001).
 - `docs/adr/`: decisions. `docs/roadmap/`: one file per Epic.
