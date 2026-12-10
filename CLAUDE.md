@@ -13,6 +13,11 @@ anything. Why this product: `docs/market-research/market-research.md`. Status an
   - `src/domain/`: pure TS, no React or Expo imports: money in integer cents (`allocate` is
     cent-exact), `computeSplit`, `parseReceipt` / `groupIntoRows`. Every change here comes with tests
     next to the file.
+  - `src/i18n/`: copy in `es.ts` (source, the launch market) and `en.ts`, typed to the same shape;
+    `t.section.key`. No user-visible string literal in screens.
+  - `src/features/bill-editor/`: the bill being edited lives in a Zustand store shared by every
+    screen of that bill (a ref-counted registry), written through to SQLite with a debounce and
+    flushed when the last screen of the bill closes or the app goes to the background.
   - `src/app/`: routes only. Screen bodies live in `src/screens/`, shared UI in `src/components/`.
   - `src/theme/`: the one source of design tokens (TSA-13). Colours come from `useColors()` (a hook:
     Android's dynamic colours are re-read when light/dark changes), text from `ThemedText variant=`;
@@ -32,7 +37,13 @@ anything. Why this product: `docs/market-research/market-research.md`. Status an
 npm run lint && npm run typecheck && npm test   # what CI runs; all three before declaring done
 npm run ios | npm run android | npm run web
 npx expo-doctor
+maestro test .maestro   # E2E flows; app open on the home screen of a simulator or emulator
 ```
+
+Tests by layer: Jest for `src/domain` and stores (unit), the repository on real SQLite through sql.js
+(integration), screens with React Native Testing Library (`renderWithBill` in `src/test/`), and
+Maestro flows in `app/.maestro/` for the real app (E2E; CI runs them from `TSA-24`). Tests must not
+depend on the machine's locale: match amounts with `/13[,.]90/`.
 
 ## Running on devices (development builds, TSA-8)
 

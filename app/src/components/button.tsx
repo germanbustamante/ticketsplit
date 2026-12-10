@@ -18,6 +18,8 @@ const sizes = {
 
 export type ButtonProps = {
   title: string;
+  /** What screen readers say, when the visible title is not enough on its own ("Delete" → "Remove Ana"). */
+  accessibilityLabel?: string;
   onPress?: () => void;
   variant?: keyof typeof variants;
   size?: keyof typeof sizes;
@@ -30,6 +32,7 @@ export type ButtonProps = {
 
 export function Button({
   title,
+  accessibilityLabel,
   onPress,
   variant = 'primary',
   size = 'md',
@@ -46,7 +49,7 @@ export function Button({
     <Pressable
       testID={testID}
       accessibilityRole="button"
-      accessibilityLabel={title}
+      accessibilityLabel={accessibilityLabel ?? title}
       accessibilityState={{ disabled: inactive, busy: loading }}
       disabled={inactive}
       onPress={onPress}
