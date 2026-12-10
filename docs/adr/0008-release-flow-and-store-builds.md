@@ -14,7 +14,7 @@ from one commit, and a fix to it must not drag in half-finished work from the ne
 
 fuelvo-app solves the same with `development` → `release/X.Y.Z` → `main`. The builds themselves
 need accounts that belong to the product owner (Expo, Apple Developer, Play Console), so this
-ADR fixes the process and the configuration; creating the accounts and the first build is his.
+ADR fixes the process and the configuration; creating the accounts and the first build is the product owner's job.
 
 ## Decision
 
