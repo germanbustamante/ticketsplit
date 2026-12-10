@@ -2,7 +2,9 @@ name: E2E
 
 # The Maestro flows in .maestro/ on an Android emulator, against a release build: the JS bundle is
 # inside the APK, so there is no Metro to start and no dev launcher between the app and the flow.
-# Flows tagged `server` need ticketsplit-server and are left out here.
+# Left out here: flows tagged `server` (they need ticketsplit-server) and `scan`: on a cold CI
+# emulator the system photo picker doesn't list the photo addMedia adds within the flow's wait.
+# The OCR itself is tested by the Native modules workflow; the scan flow runs locally.
 on:
   push:
     branches: [main]
@@ -105,7 +107,7 @@ jobs:
             adb install -r android/app/build/outputs/apk/release/app-release.apk
             adb shell input keyevent KEYCODE_HOME
             sleep 30
-            maestro test --exclude-tags server --format junit --output maestro-report.xml --test-output-dir maestro-output --debug-output maestro-debug .maestro
+            maestro test --exclude-tags server,scan --format junit --output maestro-report.xml --test-output-dir maestro-output --debug-output maestro-debug .maestro
 
       - name: Keep the report and the screenshots
         if: failure()
