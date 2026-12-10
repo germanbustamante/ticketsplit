@@ -58,7 +58,8 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:ci": "jest --ci",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "receipts:report": "RECEIPT_REPORT=1 jest src/domain/receipt-fixtures"
   },
   "private": true,
   "jest": {
