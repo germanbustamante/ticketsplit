@@ -13,7 +13,7 @@ priority. Mint the number here, then open the issue: `TSA-N` in this repository,
 | `P2` | Medium: planned for the next phase |
 | `P3` | Low: nice to have, when time allows |
 
-**Next available ticket: TSA-32 · TSB-10**
+**Next available ticket: TSA-34 · TSB-10**
 
 **Decision (2026-12-10): no store release.** A second look at the market found the differentiator
 already shipped (Splitwise Itemize, Snapatab and others; market research, section 6), so TicketSplit
