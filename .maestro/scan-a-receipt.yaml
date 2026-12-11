@@ -3,7 +3,7 @@
 appId: com.germandebustamante.ticketsplit
 tags: [scan]
 ---
-- launchApp
+- runFlow: subflows/launch-app.yaml
 - addMedia:
     - media/bar-la-esquina.jpg
 # Right after adding media the iOS simulator can swallow the picker's presentation: settle, and

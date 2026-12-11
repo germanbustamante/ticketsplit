@@ -4,9 +4,7 @@
 appId: com.germandebustamante.ticketsplit
 tags: [bill]
 ---
-- launchApp
-- assertVisible:
-    id: new-bill
+- runFlow: subflows/launch-app.yaml
 - tapOn:
     id: new-bill
 - tapOn:

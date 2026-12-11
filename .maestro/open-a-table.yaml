@@ -4,7 +4,7 @@
 appId: com.germandebustamante.ticketsplit
 tags: [table, server]
 ---
-- launchApp
+- runFlow: subflows/launch-app.yaml
 - tapOn:
     id: new-bill
 - tapOn:
