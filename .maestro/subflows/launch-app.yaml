@@ -1,0 +1,10 @@
+# Opens the app on its home screen. A development build goes through the dev launcher and fetches
+# its bundle from Metro first: about 20 s on an emulator, far past Maestro's default wait. A release
+# build is there in a second or two. A subfolder, so `maestro test .maestro` doesn't run it alone.
+appId: com.germandebustamante.ticketsplit
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: new-bill
+    timeout: 60000

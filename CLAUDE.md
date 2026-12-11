@@ -102,7 +102,8 @@ Tests by layer: Jest for `src/domain` and stores (unit), the repository on real 
 (integration), screens with React Native Testing Library (`renderWithBill` in `src/test/`), and
 Maestro flows in `.maestro/` for the real app (E2E; the `E2E` workflow runs them on an Android
 emulator against a release build, without the `server` and `scan` ones). A file a flow needs (a photo) goes
-in `.maestro/media/`: Maestro refuses a folder run that reaches outside it. Tests must not
+in `.maestro/media/`: Maestro refuses a folder run that reaches outside it. Steps several flows share
+(opening the app and waiting for home) go in `.maestro/subflows/`, which a folder run skips. Tests must not
 depend on the machine's locale: match amounts with `/13[,.]90/`.
 
 ## Running on devices (development builds, TSA-8)
