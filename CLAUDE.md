@@ -57,7 +57,9 @@ request and a release over there, then `npm install <new tarball URL>` here; nev
   localStorage per table) and its UI in `src/screens/guest/`. What a guest owes always comes from
   the server's `view.split`: the page never adds amounts up. The web build is a single-page app
   (`"output": "single"`): `npx expo export -p web` writes `dist/`, which any static host serves
-  with every path falling back to `index.html`.
+  with every path falling back to `index.html`. `metro.config.js` keeps zod to English
+  (`metro/zod-locales.js`, `TSA-32`): its other 63 locales were a third of the guest page's
+  shared chunk.
 - `src/features/analytics/`: crash reports and the go-to-store metric's events, on PostHog
   (`TSA-25`, `TSA-27`). Code calls `analytics.track(event, properties)` with a typed event from
   `AnalyticsEvents`, or `analytics.captureError(error, source)`; never PostHog directly. A build

@@ -14,6 +14,7 @@ Epic `TSB-1`.
 | `TSA-22` | ✅ 2026-12-10 | The host's phone joins the table with its host token and shows, live, who has joined and what each owes, tip included, as the server splits it, and what is still unticked. "Traer el reparto" brings the claims into the bill (guests who claimed become people; for the table's lines its shares win) and closes the table, then opens the assign screen to settle what nobody claimed. If closing fails, the claims are already in the bill and the table stays open |
 | `TSB-9` | ✅ 2026-12-10 | `@ticketsplit/contract` and `split-core` 2.0.0 ship ES modules: a CommonJS `contract` made every consumer load zod twice |
 | `TSA-31` | ✅ 2026-12-10 | A lighter guest page: the 2.0.0 packages, and PostHog loaded on demand in its own chunk. What a guest downloads before the page shows: 796 → 514 KB gzipped (3.41 → 2.16 MB raw) |
+| `TSA-32` | ✅ 2026-12-11 | zod in English only: Metro sends zod's locale index (64 locales re-exported as a namespace, which no bundler can shake) to `metro/zod-locales.js`. 514 → 474 KB gzipped (2.16 → 1.86 MB raw), on the phone too |
 
 Decisions:
 
